@@ -216,15 +216,6 @@ export default async function ProjectPage({ params }: Props) {
             {p.link.label} ↗
           </a>
         )}
-        {p.tags.length > 0 && (
-          <ul aria-label="Tecnologías" className="mt-6 flex flex-wrap gap-2">
-            {p.tags.map((t) => (
-              <li key={t} className="rounded-full border border-accent/25 bg-accent/[0.06] px-3 py-1 font-mono text-xs text-zinc-200">
-                {t}
-              </li>
-            ))}
-          </ul>
-        )}
         <ProjectCover project={p} className="mt-12 rounded-xl border border-zinc-900" />
       </header>
 
@@ -240,7 +231,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* Cifras */}
       {p.metrics && p.metrics.length > 0 && (
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-12 md:grid-cols-4">
+        <div className={`grid grid-cols-2 gap-x-6 gap-y-8 py-12 ${p.metrics.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
           {p.metrics.map((m) => (
             <div key={m.label}>
               <p className="font-mono text-3xl font-bold tracking-tight text-accent">{m.value}</p>

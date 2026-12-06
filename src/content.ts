@@ -242,49 +242,24 @@ export const projects: Project[] = [
     role: "Desarrollador Full Stack",
     kind: "Producto en producción",
     summary:
-      "Desarrollo de módulos del **HIMS de Unisalud**, la Unidad de Servicios de Salud de la **Universidad Nacional de Colombia**: el ERP con el que gestiona su operación clínica, administrativa y financiera en sus **4 sedes** (Bogotá, Medellín, Manizales y Palmira). Trabajo en facturación, autorizaciones clínicas y contratos, sobre microservicios en .NET, Angular y Oracle.",
+      "Módulos del **HIMS de Unisalud**, el ERP de salud de la **Universidad Nacional de Colombia**, en producción en sus **4 sedes**. Trabajo en facturación, autorizaciones clínicas y contratos con .NET, Angular y Oracle.",
     tags: ["C# .NET", "Angular", "Oracle", "Entity Framework", "Microservicios", "RabbitMQ", "MassTransit"],
     note: "En las capturas se ocultaron los nombres e identificaciones de pacientes, los diagnósticos, los nombres de profesionales y datos técnicos internos (IP, usuarios y URLs), por confidencialidad del sector salud.",
     metrics: [
       { value: "4", label: "sedes de la Universidad Nacional usan el sistema" },
       { value: "15+", label: "microservicios .NET" },
       { value: "3", label: "módulos clave en los que desarrollo" },
-      { value: "~1 min", label: "por despliegue con la herramienta que construí" },
     ],
     context: [
-      "Un **HIMS** (Hospital Information Management System) es el ERP de una institución de salud: reúne en un mismo sistema la operación clínica, la administrativa y la financiera.",
-      "Está en producción en **Unisalud**, la Unidad de Servicios de Salud de la **Universidad Nacional de Colombia**, y funciona en sus **4 sedes**: Bogotá, Medellín, Manizales y Palmira. Cada usuario elige la sede en la que trabaja al entrar al sistema.",
-      "El sistema está dividido en **más de 15 microservicios .NET** —agenda médica, historia clínica, laboratorio, imagenología, facturación, contratos, entre otros— con frontends en Angular y desplegado en AWS.",
-      "En QORENOVA formo parte del equipo que lo desarrolla desde febrero de 2024. He trabajado en varios de sus módulos principales y en la mejora de procesos internos de la empresa.",
+      "Un HIMS reúne en un solo sistema la operación clínica, administrativa y financiera de una institución de salud. El de Unisalud tiene **más de 15 microservicios .NET** con frontends en Angular, en AWS, y cada usuario elige su sede al entrar.",
     ],
     contributions: [
-      {
-        icon: "receipt", title: "Facturación",
-        text: "Desarrollo y mantenimiento del módulo de facturación de servicios de salud, uno de los más sensibles del sistema por su impacto directo en los ingresos de la institución.",
-      },
-      { icon: "clipboard", title: "Autorizaciones clínicas", text: "Funcionalidades para gestionar las autorizaciones de servicios clínicos." },
-      { icon: "contract", title: "Contratos", text: "Gestión de contratos y de las reglas de negocio asociadas." },
-      {
-        icon: "history", title: "Trazas de auditoría",
-        text: "Trazabilidad de todo el sistema (**hims-tracking**): registra quién hizo cada operación, cuándo, desde qué pantalla y microservicio, qué campos cambiaron y la petición y respuesta, con una consulta para revisarlo.",
-      },
-      {
-        icon: "layers", title: "Módulos de punta a punta",
-        text: "Desde el levantamiento de requerimientos con el cliente hasta producción: API REST con Entity Framework y frontend en Angular.",
-      },
-      {
-        icon: "network", title: "Consistencia entre microservicios",
-        text: "Comunicación asíncrona con **RabbitMQ y MassTransit** para mantener los datos consistentes entre servicios.",
-      },
-      {
-        icon: "zap", title: "Rendimiento y estabilidad",
-        text: "Escritura y optimización de consultas SQL en Oracle y corrección de errores críticos en producción.",
-      },
-      { icon: "sheet", title: "Cargas masivas y reportes", text: "Procesos de carga masiva de datos y generación de reportes en Excel y PDF." },
-      {
-        icon: "rocket", title: "Mejora de procesos del equipo",
-        text: "Por iniciativa propia construí la herramienta de despliegues del equipo: un back pasó de 10–20 min a ~1 min. [Ver el caso →](/projects/despliegues-automaticos)",
-      },
+      { icon: "receipt", title: "Facturación y caja", text: "Uno de los módulos más sensibles del sistema por su impacto directo en los ingresos." },
+      { icon: "clipboard", title: "Autorizaciones clínicas", text: "Gestión de las autorizaciones de servicios clínicos." },
+      { icon: "contract", title: "Contratos", text: "Contratos con proveedores por periodos, tarifas y sus reglas de negocio." },
+      { icon: "history", title: "Trazas de auditoría", text: "**hims-tracking**: quién hizo cada operación, cuándo, desde dónde y qué cambió." },
+      { icon: "network", title: "Microservicios consistentes", text: "Mensajería asíncrona con **RabbitMQ y MassTransit**." },
+      { icon: "zap", title: "Rendimiento y datos", text: "Consultas SQL en Oracle, errores críticos en producción, cargas masivas y reportes en Excel y PDF." },
     ],
     stack: [
       { icon: "server", label: "Backend", items: "C#, .NET, API REST, Entity Framework, Microservicios" },
@@ -320,7 +295,7 @@ export const projects: Project[] = [
     role: "Desarrollador Full Stack",
     kind: "Automatización con IA",
     summary:
-      "Bot de **Telegram** con el que los trabajadores de una empresa de **más de 200 empleados** registran los gastos de sus viajes enviando la foto de cada comprobante. Un **agente de IA** con Groq lee el comprobante, entiende al trabajador en lenguaje natural y el sistema genera la relación de gastos en Excel con la plantilla oficial. Al terminar el viaje, la relación llega sola al jefe del trabajador y a contabilidad: el reporte pasó de **hasta 2 semanas a inmediato**. Entregado y en producción.",
+      "Bot de **Telegram** con un **agente de IA** (Groq): el trabajador registra cada gasto de viaje con una foto y, al terminar el viaje, la relación de gastos llega sola a su jefe y a contabilidad. En producción en una empresa de **más de 200 empleados**.",
     tags: ["ASP.NET Core 8", "EF Core", "SQL Server", "n8n", "Agente de IA", "Groq", "Telegram", "Power Automate", "SharePoint"],
     metrics: [
       { value: "200+", label: "empleados de la empresa" },
@@ -329,70 +304,25 @@ export const projects: Project[] = [
       { value: "0", label: "Excel llenados a mano" },
     ],
     context: [
-      "En GIGA IT mi función era identificar procesos que se podían automatizar y convertirlos en soluciones con n8n e Inteligencia Artificial.",
-      "Uno de ellos era la relación de gastos de viaje. El trabajador tomaba fotos sueltas de las facturas, guardaba los papeles por si acaso, llenaba a mano el Excel de gastos y lo enviaba por correo; tenía **hasta 2 semanas** para reportar. Después, contabilidad leía cada factura electrónica a mano. Era un reproceso lento, con esperas y con errores tanto del trabajador como de contabilidad.",
-      "Diseñé y construí la solución completa —API, flujos, integración con Microsoft 365 y documentación—, la entregué y hoy está **en producción** para una empresa de más de 200 empleados.",
+      "En GIGA IT mi función era automatizar procesos con n8n e IA. La relación de gastos de viaje era de los más manuales: pasaba por el trabajador y por contabilidad, con reprocesos y errores en ambos lados.",
     ],
     flow: [
-      "**Power Automate** crea la autorización de viaje en SharePoint y le envía al trabajador la invitación al bot.",
-      "El viaje se abre solo cuando la fecha actual cae dentro del rango de la autorización.",
-      "El trabajador manda la foto del comprobante por **Telegram**.",
-      "La **IA con visión** extrae los datos y el bot muestra un resumen —total, cliente al que se factura y dudas— para confirmarlo o corregirlo escribiendo en texto libre.",
-      "La API en **ASP.NET Core 8** guarda el gasto en SQL Server y la foto queda en SharePoint.",
-      "Un flujo diario de n8n recuerda a quien no ha registrado gastos o los tiene sin confirmar, y cierra los viajes cuando pasa la fecha de regreso más los días de gracia.",
-      "Al terminar el viaje se genera la relación de gastos en **Excel** con la plantilla oficial y se envía sola al **jefe del trabajador y a contabilidad**, en un correo que explica lo que necesitan para dar el viaje por listo.",
+      "**Power Automate** crea la autorización del viaje e invita al trabajador al bot.",
+      "El trabajador envía la foto del comprobante por **Telegram**.",
+      "El **agente de IA** extrae los datos y el trabajador confirma o corrige en lenguaje natural.",
+      "La **API** guarda el gasto y la foto queda en SharePoint. Un flujo diario recuerda pendientes y cierra los viajes vencidos.",
+      "Al cerrar, se genera el **Excel** con la plantilla oficial y se envía al jefe y a contabilidad con lo que necesitan para darlo por listo.",
     ],
     contributions: [
-      {
-        icon: "server", title: "API en ASP.NET Core 8",
-        text: "Backend con EF Core y SQL Server que concentra las reglas de negocio de viajes, gastos, recordatorios y cierres.",
-      },
-      {
-        icon: "chat", title: "Bot conversacional en n8n",
-        text: "Flujo del bot de Telegram: recibe la foto, la manda a leer, muestra el resumen y entiende confirmaciones, correcciones en texto libre y comandos.",
-      },
-      {
-        icon: "calendar-clock", title: "Recordatorios y cierre automático",
-        text: "Flujo diario que avisa a quien no ha registrado gastos o los tiene sin confirmar, y cierra los viajes vencidos.",
-      },
-      {
-        icon: "bot", title: "Agente de IA con Groq",
-        text: "Agente especializado con prompts: lee el comprobante con visión, entiende al trabajador en lenguaje natural, convierte sus correcciones en datos y responde solo sobre la relación de gastos.",
-      },
-      {
-        icon: "puzzle", title: "Integración con Microsoft 365",
-        text: "Power Automate y SharePoint para las autorizaciones de viaje, la invitación al bot y el archivo de los comprobantes.",
-      },
-      {
-        icon: "sheet", title: "Reporte y envío automático",
-        text: "Relación de gastos con la plantilla oficial, lista al terminar el viaje y enviada sola al jefe y a contabilidad, con un correo que explica lo que necesitan para dar el viaje por listo.",
-      },
-      {
-        icon: "shield", title: "Reglas de negocio en el código",
-        text: "Una autorización produce como máximo un viaje; sin comprobante, el motivo es obligatorio; los viajes se abren y se cierran solos según sus fechas.",
-      },
-      {
-        icon: "doc", title: "Requisitos y arquitectura",
-        text: "Documentación de requisitos con el estándar IEEE 830 y de la arquitectura de la solución.",
-      },
+      { icon: "server", title: "API en ASP.NET Core 8", text: "Reglas de negocio de viajes, gastos, recordatorios y cierres, con EF Core y SQL Server." },
+      { icon: "bot", title: "Agente de IA con Groq", text: "Especializado con prompts: lee el comprobante con visión, entiende correcciones en texto libre y solo responde sobre gastos." },
+      { icon: "workflow", title: "Flujos en n8n", text: "La conversación del bot y el flujo diario de recordatorios y cierre." },
+      { icon: "doc", title: "Documentación", text: "Requisitos con el estándar IEEE 830 y arquitectura de la solución." },
     ],
     decisions: [
-      {
-        icon: "chat", title: "Telegram como canal",
-        text: "El trabajador registra el gasto desde el celular, en el momento y sin instalar ni aprender una aplicación nueva.",
-      },
-      {
-        icon: "workflow", title: "n8n para la conversación, la API para las reglas",
-        text: "El flujo del chat se ve y se ajusta en n8n; las reglas de negocio viven en un solo lugar, la API, y se pueden probar por separado.",
-      },
-      {
-        icon: "cpu", title: "Proveedor de IA aislado",
-        text: "La lectura del comprobante vive en un único servicio de la API. Cambiar de modelo de IA solo toca esa pieza.",
-      },
-      {
-        icon: "building", title: "Microsoft 365 para lo administrativo",
-        text: "Las autorizaciones de viaje y el archivo de comprobantes viven en Power Automate y SharePoint.",
-      },
+      { icon: "chat", title: "Telegram como canal", text: "Se registra desde el celular, en el momento, sin instalar nada nuevo." },
+      { icon: "workflow", title: "n8n para el chat, la API para las reglas", text: "El flujo se ajusta sin tocar código y las reglas viven en un solo lugar." },
+      { icon: "cpu", title: "Proveedor de IA aislado", text: "Cambiar de modelo solo toca un servicio de la API." },
     ],
     stack: [
       { icon: "server", label: "Backend", items: "C#, ASP.NET Core 8, EF Core, API REST" },
@@ -404,28 +334,19 @@ export const projects: Project[] = [
       { icon: "cloud", label: "Infraestructura", items: "Cloudflare Tunnel" },
     ],
     comparison: [
-      { task: "Registrar un gasto", before: "Fotos sueltas y guardar el papel por si acaso", after: "Enviar la foto y confirmar" },
-      { task: "Llenar el Excel de gastos", before: "El trabajador, a mano", after: "Se genera solo con la plantilla oficial" },
-      { task: "Leer las facturas", before: "Contabilidad, a mano, una por una", after: "IA con visión, confirmada por el trabajador" },
-      { task: "Reportar a contabilidad", before: "Por correo, hasta 2 semanas", after: "Inmediato al terminar el viaje" },
-      { task: "Seguimiento de pendientes", before: "Recordar a cada persona", after: "Recordatorio diario automático" },
-      { task: "Cierre del viaje", before: "Manual", after: "Automático, con envío al jefe y a contabilidad" },
+      { task: "Registrar un gasto", before: "Fotos sueltas y guardar el papel", after: "Enviar la foto y confirmar" },
+      { task: "Llenar el Excel", before: "El trabajador, a mano", after: "Se genera solo" },
+      { task: "Leer las facturas", before: "Contabilidad, una por una", after: "Agente de IA" },
+      { task: "Reportar a contabilidad", before: "Por correo, hasta 2 semanas", after: "Inmediato al cerrar el viaje" },
+      { task: "Cierre del viaje", before: "Manual", after: "Automático" },
     ],
-    impact: [
-      "**En producción** y en uso por una empresa de más de 200 empleados.",
-      "**De hasta 2 semanas a inmediato:** la relación de gastos queda lista al terminar el viaje y llega sola al jefe del trabajador y a contabilidad.",
-      "El trabajador ya no llena el Excel a mano ni guarda las facturas por si acaso: envía la foto y confirma, y el comprobante queda archivado en SharePoint.",
-      "Contabilidad ya no lee cada factura a mano: menos reprocesos, menos errores de digitación y ningún viaje queda abierto u olvidado.",
-    ],
+    impact: [],
     challenges: [
-      "**Estado de la conversación en un chat:** cada viaje admite un solo gasto sin confirmar a la vez. Ese gasto pendiente es el estado de la conversación, y así el flujo sabe si el siguiente mensaje es una confirmación o una corrección.",
-      "**Un error de referencias circulares en EF Core** rompía el flujo de confirmar y corregir. Lo resolví con consultas sin seguimiento (AsNoTracking) y una protección global contra ciclos en la serialización.",
-      "**Comandos y correcciones en el mismo chat:** separé en el flujo los mensajes que empiezan con «/» para que los comandos funcionen aunque haya un gasto pendiente.",
+      "**Estado de la conversación:** cada viaje admite un solo gasto sin confirmar; así el flujo sabe si el siguiente mensaje confirma o corrige.",
+      "**Referencias circulares en EF Core** rompían la confirmación: lo resolví con AsNoTracking y protección contra ciclos al serializar.",
+      "**Comandos y correcciones en el mismo chat:** los mensajes con «/» van por otro camino del flujo.",
     ],
-    // BORRADOR: revísalos y cámbialos por tus palabras
     learnings: [
-      "En un chat, guardar el estado en los datos —el gasto pendiente— es más simple y confiable que intentar recordarlo en el flujo.",
-      "Separar la conversación (n8n) de las reglas de negocio (API) hace que cada parte se pueda cambiar sin romper la otra.",
       "La IA acelera la lectura, pero el paso de confirmar o corregir es lo que hace confiables los datos.",
     ],
   },
@@ -442,7 +363,7 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/despliegues-automaticos/discord-desplegar.png", alt: "Ilustración de los comandos del bot de Discord y la respuesta a /desplegar" },
       { src: "/projects/despliegues-automaticos/flujo-n8n.png", alt: "Diagrama del flujo de n8n que recibe cada comando de Discord y lo ejecuta" },
-      { src: "/projects/despliegues-automaticos/reversion.webp", alt: "Comando /revertir en Discord: confirmación, progreso y resultado", caption: "Prueba real de /revertir en Pruebas: pide confirmar, reinstala el paquete guardado sin compilar y en 14 s el front vuelve a su versión anterior. Se ocultaron nombres internos de AWS." },
+      { src: "/projects/despliegues-automaticos/reversion.webp", alt: "Comando /revertir en Discord: confirmación, progreso y resultado", caption: "Prueba real de /revertir: reinstala el paquete guardado, sin compilar. Nombres internos de AWS ocultos." },
     ],
     status: "in-use",
     company: "QORENOVA SAS",
@@ -450,7 +371,7 @@ export const projects: Project[] = [
     role: "Autor y mantenedor",
     kind: "Iniciativa propia",
     summary:
-      "Por iniciativa propia, construí la herramienta del equipo HIMS para desplegar backs, apps y fronts **con un comando desde Discord**. Desplegar un back pasó de **10–20 minutos a ~1 minuto**, con respaldo y verificación automáticos, y **/revertir** devuelve un servicio a su versión anterior en segundos, sin compilar.",
+      "Por iniciativa propia, construí la herramienta con la que el equipo del HIMS despliega backs y fronts en AWS **con un comando desde Discord**, con respaldo, verificación y reversión.",
     tags: ["PowerShell", "n8n", "Discord", "AWS SSM", "S3", "CloudFront", "IIS", ".NET", "Angular", "Python"],
     metrics: [
       { value: "~1 min", label: "desplegar un back (antes 10–20)" },
@@ -459,68 +380,26 @@ export const projects: Project[] = [
       { value: "$0", label: "costo en herramientas" },
     ],
     context: [
-      "Cada despliegue del HIMS se hacía a mano: compilar en el PC, subir los archivos por FileZilla, entrar a AWS, abrir la instancia por Fleet Manager, detener el sitio en IIS, sacar el respaldo a mano, pegar los archivos y volver a iniciar. Dependía del computador, la conexión y la atención de cada persona.",
-      "Las consecuencias: tiempo perdido, desgaste, riesgo de errores —olvidar el respaldo o reemplazar la configuración del servidor— y ningún registro de quién desplegó qué ni cuándo.",
-      "Noté que era un patrón repetitivo, propuse automatizarlo y lo construí. Además lo documenté para el equipo: presentación, guía de uso, arquitectura y manual técnico, y una propuesta con hoja de ruta.",
+      "Cada despliegue era manual: compilar en el PC, subir por FileZilla, entrar a AWS, detener IIS, respaldar, pegar y reiniciar. Dependía de cada persona, con riesgo de errores y sin registro de quién desplegó qué.",
     ],
     flow: [
-      "El desarrollador sube sus cambios al Git del equipo y escribe **/desplegar** en el canal de Discord del ambiente.",
-      "Un puente responde a Discord en menos de 3 segundos y pasa el pedido a **n8n**.",
-      "El motor valida permisos, rama, ambiente, congelamiento, horario y sesión de AWS, y muestra el commit exacto con los botones Confirmar y Cancelar.",
-      "Al confirmar, descarga ese commit, compila (dotnet publish o Angular) y quita del paquete la configuración del servidor.",
-      "**Backs:** abre un túnel privado de AWS Systems Manager y el receptor respalda, instala en IIS, verifica el puerto y restaura solo si algo falla. **Fronts:** sube a S3 e invalida CloudFront.",
-      "Guarda el paquete para **/revertir**, registra quién, qué servicio, qué commit y el resultado, y lo publica en el canal mencionando al responsable del servicio.",
+      "El desarrollador escribe **/desplegar** en el canal del ambiente; **n8n** valida permisos, rama y ambiente, y pide confirmar el commit.",
+      "El motor en **PowerShell** descarga ese commit, compila y quita la configuración del servidor.",
+      "**Backs:** por un túnel de AWS Systems Manager, un receptor respalda, instala en IIS y verifica; si falla, restaura. **Fronts:** sube a S3 e invalida CloudFront.",
+      "Registra quién, qué y cuándo, y guarda el paquete para **/revertir**.",
     ],
     contributions: [
-      { icon: "terminal", title: "Bot de Discord con 6 comandos", text: "/desplegar, /revertir, /estado, /ambiente (ver, congelar, descongelar), /renovar y /ayuda." },
-      {
-        icon: "cpu", title: "Motor en PowerShell",
-        text: "Valida, descarga, compila, respalda, envía, registra y revierte. Permite varios despliegues en paralelo con bloqueos por servicio.",
-      },
-      { icon: "workflow", title: "Orquestación con n8n", text: "Flujo generado desde un script de Python para mantener en un solo lugar los textos y las rutas." },
-      {
-        icon: "cloud", title: "Receptor en AWS",
-        text: "Instala los backs en IIS sin permisos de administrador, verifica que el servicio arranque y restaura la versión anterior si falla.",
-      },
-      {
-        icon: "shield", title: "Seguridad por diseño",
-        text: "Secretos solo en variables de entorno; nunca se despliegan appsettings ni web.config; Producción solo desde la rama master, por el líder técnico y desde su canal.",
-      },
-      {
-        icon: "eye", title: "Vigilante y trazabilidad",
-        text: "Cada 30 minutos avisa si vence la sesión de AWS o el receptor no responde. Cada despliegue queda en un historial.",
-      },
-      {
-        icon: "branch", title: "Estándar de ramas",
-        text: "master → Producción, test → Pruebas, develop → AFQ, para todo el equipo.",
-      },
-      {
-        icon: "book", title: "Documentación de entrega",
-        text: "Presentación, guía del equipo, arquitectura y manual técnico, propuesta con hoja de ruta y guía de construcción.",
-      },
+      { icon: "terminal", title: "Bot de Discord con 6 comandos", text: "/desplegar, /revertir, /estado, /ambiente, /renovar y /ayuda." },
+      { icon: "cpu", title: "Motor en PowerShell", text: "Varios despliegues en paralelo, con bloqueo por servicio." },
+      { icon: "cloud", title: "Receptor en AWS", text: "Instala en IIS sin permisos de administrador y restaura si el servicio no arranca." },
+      { icon: "shield", title: "Seguridad", text: "Secretos solo en variables de entorno y Producción solo desde master, por el líder técnico." },
+      { icon: "eye", title: "Vigilante e historial", text: "Avisa si vence la sesión de AWS o el receptor no responde, y registra cada despliegue." },
+      { icon: "book", title: "Documentación", text: "Guía del equipo, arquitectura, manual técnico y hoja de ruta." },
     ],
     decisions: [
-      {
-        icon: "network", title: "Túnel de AWS Systems Manager",
-        text: "No había puertos abiertos hacia los servidores de AWS ni se podían abrir. El túnel usa el mismo permiso que ya teníamos: AWS conecta ambos lados desde adentro.",
-      },
-      {
-        icon: "server", title: "Receptor sin ser administrador",
-        text: "En el servidor no podíamos crear sitios ni detener Application Pools. El receptor escucha en una dirección que Windows reserva para cualquier usuario, y apaga la app con app_offline.htm.",
-      },
-      {
-        icon: "chat", title: "Discord como ventanilla",
-        text: "Un portal propio necesitaba dirección pública y HTTPS. El equipo ya trabajaba en Discord y el bot se conecta saliendo del servidor.",
-      },
-      {
-        icon: "workflow", title: "n8n como orquestador",
-        text: "Un bot hecho solo en código lo mantiene solo quien lo escribió. En n8n otra persona puede ver y ajustar el flujo; la lógica pesada sigue en un solo motor.",
-      },
-      {
-        icon: "database", title: "Configuración en datos, no en código",
-        text: "Servicios, ambientes, usuarios y canales viven en un archivo de configuración. Otro cliente o sistema sería otra «instalación», sin tocar código.",
-      },
-      { icon: "wallet", title: "Costo cero", text: "Servidor existente, herramientas gratuitas y servicios de AWS que ya se usaban." },
+      { icon: "network", title: "Túnel de AWS Systems Manager", text: "No se podían abrir puertos hacia los servidores; el túnel usa el permiso que ya existía." },
+      { icon: "server", title: "Receptor sin ser administrador", text: "Escucha en una dirección que Windows reserva para cualquier usuario y apaga la app con app_offline.htm." },
+      { icon: "workflow", title: "Discord y n8n", text: "El equipo ya trabajaba en Discord, y en n8n otra persona puede ver y ajustar el flujo." },
     ],
     stack: [
       { icon: "terminal", label: "Scripts", items: "PowerShell, Python" },
@@ -531,31 +410,22 @@ export const projects: Project[] = [
       { icon: "server", label: "Servidor", items: "Windows Server, Tareas programadas" },
     ],
     comparison: [
-      { task: "Desplegar un back", before: "10 a 20 min", after: "~1 min (90–95 % menos)" },
-      { task: "Desplegar un front", before: "5 a 7 min", after: "~2 min (60–70 % menos)" },
-      { task: "Atención del desarrollador", before: "Todo el despliegue", after: "Un comando y confirmar" },
-      { task: "Volver a la versión anterior", before: "Repetir el proceso manual", after: "Un comando, sin compilar (14 s en un front)" },
-      { task: "Varios despliegues", before: "Uno a la vez, por persona", after: "Varios servicios en paralelo" },
+      { task: "Desplegar un back", before: "10 a 20 min", after: "~1 min" },
+      { task: "Desplegar un front", before: "5 a 7 min", after: "~2 min" },
+      { task: "Volver a la versión anterior", before: "Repetir el proceso manual", after: "Un comando, 14 s en un front" },
+      { task: "Varios despliegues", before: "Uno a la vez", after: "En paralelo" },
     ],
-    comparisonNote:
-      "Tiempos con la herramienta medidos en el ambiente de Pruebas. Los del proceso manual son estimados del equipo.",
-    impact: [
-      "Cada despliegue queda registrado: quién, qué servicio, qué commit, cuándo y con qué resultado.",
-      "Menos riesgo: respaldo automático antes de instalar y restauración si el servicio no arranca.",
-      "**Reversión probada:** con /revertir, un front volvió a su versión anterior en **14 segundos**, reinstalando el paquete guardado en ese despliegue, sin compilar.",
-    ],
+    comparisonNote: "Tiempos con la herramienta medidos en Pruebas; los manuales son estimados del equipo.",
+    impact: [],
     challenges: [
-      "**n8n en Windows no recibía la salida de PowerShell:** el motor escribe la respuesta en un archivo y n8n la lee.",
-      "**Discord exige responder en 3 segundos:** el puente contesta «pensando…» de inmediato y luego edita el mensaje; pasados 15 minutos publica el resultado por el webhook del canal.",
+      "**Discord exige responder en 3 segundos:** el puente contesta de inmediato y luego edita el mensaje con el resultado.",
       "**Dos backs a la vez chocaban en el mismo puerto del túnel:** cada despliegue busca su propio puerto libre.",
-      "**Un front tardaba ~10 minutos:** con una huella de las dependencias, npm install solo corre si cambiaron.",
-      "**El rol de AWS no podía borrar en S3:** se sube encima, y los nombres con huella de Angular evitan choques.",
+      "**Un front tardaba ~10 minutos:** npm install solo corre si cambiaron las dependencias.",
     ],
     learnings: [], // PENDIENTE
     nextSteps: [
       "Activar Producción y el ambiente AFQ.",
-      "**Para QA (aprobado):** aviso de «revisar» cuando una tarjeta de Jira pasa a QA, resumen diario, aprobar o devolver y rol de QA.",
-      "**Portal web del equipo** en Angular y .NET con el mismo motor: panel de salud, versión por ambiente, historial, administración, tablero de QA y estadísticas.",
+      "Avisos para QA desde Jira y un portal web del equipo en Angular y .NET.",
     ],
   },
 ];
