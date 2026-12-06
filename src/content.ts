@@ -257,8 +257,6 @@ export const projects: Project[] = [
       "El sistema está dividido en **más de 15 microservicios .NET** —agenda médica, historia clínica, laboratorio, imagenología, facturación, contratos, entre otros— con frontends en Angular y desplegado en AWS.",
       "En QORENOVA formo parte del equipo que lo desarrolla desde febrero de 2024. He trabajado en varios de sus módulos principales y en la mejora de procesos internos de la empresa.",
     ],
-    // PENDIENTE: añade los demás módulos en los que trabajaste y, en cada uno,
-    // qué construiste o mejoraste exactamente.
     contributions: [
       {
         icon: "receipt", title: "Facturación",
@@ -297,11 +295,9 @@ export const projects: Project[] = [
       { icon: "sheet", label: "Reportes", items: "Excel, PDF" },
       { icon: "branch", label: "Herramientas", items: "Git" },
     ],
-    // PENDIENTE: resultados concretos, idealmente con cifra.
-    // Fórmula: "Logré [resultado] medido por [cifra] haciendo [qué hiciste]".
     impact: [],
     challenges: ["Mantener los datos consistentes entre microservicios que se comunican de forma asíncrona."],
-    learnings: [], // PENDIENTE
+    learnings: [],
   },
 
   // ── GIGA IT ──────────────────────────────────────────────────
