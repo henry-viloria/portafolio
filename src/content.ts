@@ -72,7 +72,7 @@ export const hero = {
     { text: "APIs .NET, Angular e IA" },
     { text: "para procesos reales." },
   ],
-  intro: "Desarrollador full stack con casi 3 años de experiencia en C# .NET, Angular y Oracle. Desarrollo módulos del **HIMS de Unisalud**, el ERP de salud de la **Universidad Nacional de Colombia**, e implemento automatizaciones con **n8n e Inteligencia Artificial** que reducen costos y riesgos operativos.",
+  intro: "Desarrollador full stack especializado en **backend .NET, microservicios y automatización con Inteligencia Artificial**. Casi 3 años construyendo software en producción para el sector salud.",
   badge: {
     label: "Actualmente en",
     links: [{ text: "QORENOVA SAS" }], // añade url: "https://..." si quieres enlazarla
