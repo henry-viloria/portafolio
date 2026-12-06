@@ -428,13 +428,8 @@ export const projects: Project[] = [
     challenges: [
       "**Discord exige responder en 3 segundos:** el puente contesta de inmediato y luego edita el mensaje con el resultado.",
       "**Dos backs a la vez chocaban en el mismo puerto del túnel:** cada despliegue busca su propio puerto libre.",
-      "**Un front tardaba ~10 minutos:** npm install solo corre si cambiaron las dependencias.",
     ],
     learnings: [], // PENDIENTE
-    nextSteps: [
-      "Activar Producción y el ambiente AFQ.",
-      "Avisos para QA desde Jira y un portal web del equipo en Angular y .NET.",
-    ],
   },
 ];
 
