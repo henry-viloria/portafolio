@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: 96 165 250; /* se sobrescribe desde content.ts */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000;
+  color: rgb(244 244 245);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.3);
+}
+
+/* ─── Hero: rejilla de fondo ─────────────────────────── */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute;
+  inset: -1px;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 65% at 50% 0, black 25%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0, black 25%, transparent 70%);
+}
+
+/* ─── Animaciones de entrada ─────────────────────────── */
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.word,
+.up {
+  opacity: 0;
+  transform: translateY(0.7em);
+  animation: rise 0.85s var(--ease-out) forwards;
+  animation-delay: var(--d, 0ms);
+}
+.word {
+  display: inline-block;
+}
+
+.reveal {
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.pending {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+/* ─── Retrato con esquinas tipo visor ────────────────── */
+.frame {
+  position: relative;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid rgb(var(--accent) / 0.75);
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 22px;
+  pointer-events: none;
+}
+.portrait-fade {
+  mask-image: linear-gradient(180deg, #000 0, #000 82%, rgba(0, 0, 0, 0.92) 87%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 82%, rgba(0, 0, 0, 0.92) 87%, transparent);
+}
+
+/* ─── Piezas reutilizables ───────────────────────────── */
+.kicker {
+  color: rgb(var(--accent) / 0.85);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.73rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgb(39 39 42);
+  background: transparent;
+  padding: 0.2rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: rgb(161 161 170);
+}
+
+/* ─── Accesibilidad: menos movimiento ────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .word,
+  .up {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+  .reveal,
+  .reveal.pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ─── Impresión (Descargar PDF del CV) ───────────────── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  #cv-content * {
+    color: #111 !important;
+    border-color: #ccc !important;
+  }
+  #cv-content a {
+    text-decoration: none !important;
+  }
+  .badge {
+    background: #f0f0f0 !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}
