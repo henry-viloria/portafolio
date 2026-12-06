@@ -126,9 +126,10 @@ export default function Gallery({ items, summaries }: { items: GalleryItem[]; su
             <details key={grp.name} className="group/acc">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
                 <div className="min-w-0">
-                  <p className="flex flex-wrap items-baseline gap-x-2 font-medium text-zinc-100">
+                  <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-medium text-zinc-100 transition-colors group-hover/acc:text-white">
                     {grp.name}
-                    <span className="font-mono text-xs font-normal text-zinc-600">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[11px] font-normal text-accent transition-colors group-hover/acc:border-accent/60">
+                      <Icon name="image" className="h-3 w-3" />
                       {grp.items.length} {grp.items.length === 1 ? "imagen" : "imágenes"}
                     </span>
                   </p>
