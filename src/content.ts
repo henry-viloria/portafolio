@@ -50,7 +50,7 @@ export const site = {
   //   azul "96 165 250" · violeta "167 139 250" · ámbar "251 191 36" · rosa "244 114 182"
   accentRgb: "96 165 250",
   location: "Barranquilla, Colombia (UTC−5)",
-  availability: ["Abierto a propuestas"], // PENDIENTE: remoto/presencial, freelance/plantilla…
+  availability: ["Remoto o presencial en Barranquilla", "Cualquier tipo de contrato"],
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/henry-viloria" },
     // PENDIENTE: { label: "GitHub", url: "https://github.com/tu-usuario" },
@@ -324,18 +324,17 @@ export const projects: Project[] = [
     role: "Desarrollador Full Stack",
     kind: "Automatización con IA",
     summary:
-      "Bot de **Telegram** con el que los trabajadores de una empresa de **más de 200 empleados** registran los gastos de sus viajes enviando la foto de cada comprobante. Un **agente de IA** con Groq lee el comprobante, entiende al trabajador en lenguaje natural y el sistema genera la relación de gastos en Excel con la plantilla oficial. Entregado y en producción.",
+      "Bot de **Telegram** con el que los trabajadores de una empresa de **más de 200 empleados** registran los gastos de sus viajes enviando la foto de cada comprobante. Un **agente de IA** con Groq lee el comprobante, entiende al trabajador en lenguaje natural y el sistema genera la relación de gastos en Excel con la plantilla oficial. Al terminar el viaje, la relación llega sola al jefe del trabajador y a contabilidad: el reporte pasó de **hasta 2 semanas a inmediato**. Entregado y en producción.",
     tags: ["ASP.NET Core 8", "EF Core", "SQL Server", "n8n", "Agente de IA", "Groq", "Telegram", "Power Automate", "SharePoint"],
-    // PENDIENTE: si tienes cifras de uso (comprobantes al mes, tiempo por reporte), cámbialas aquí
     metrics: [
       { value: "200+", label: "empleados de la empresa" },
+      { value: "Inmediato", label: "reporte a contabilidad (antes, hasta 2 semanas)" },
       { value: "1 foto", label: "para registrar un gasto" },
-      { value: "2", label: "flujos automáticos en n8n" },
-      { value: "100%", label: "entregado y en producción" },
+      { value: "0", label: "Excel llenados a mano" },
     ],
     context: [
       "En GIGA IT mi función era identificar procesos que se podían automatizar y convertirlos en soluciones con n8n e Inteligencia Artificial.",
-      "Uno de ellos era la relación de gastos de viaje: cada trabajador tenía que reunir sus comprobantes y pasar los datos a mano a la plantilla de la empresa, un trabajo lento y con riesgo de errores.",
+      "Uno de ellos era la relación de gastos de viaje. El trabajador tomaba fotos sueltas de las facturas, guardaba los papeles por si acaso, llenaba a mano el Excel de gastos y lo enviaba por correo; tenía **hasta 2 semanas** para reportar. Después, contabilidad leía cada factura electrónica a mano. Era un reproceso lento, con esperas y con errores tanto del trabajador como de contabilidad.",
       "Diseñé y construí la solución completa —API, flujos, integración con Microsoft 365 y documentación—, la entregué y hoy está **en producción** para una empresa de más de 200 empleados.",
     ],
     flow: [
@@ -345,7 +344,7 @@ export const projects: Project[] = [
       "La **IA con visión** extrae los datos y el bot muestra un resumen —total, cliente al que se factura y dudas— para confirmarlo o corregirlo escribiendo en texto libre.",
       "La API en **ASP.NET Core 8** guarda el gasto en SQL Server y la foto queda en SharePoint.",
       "Un flujo diario de n8n recuerda a quien no ha registrado gastos o los tiene sin confirmar, y cierra los viajes cuando pasa la fecha de regreso más los días de gracia.",
-      "Se genera la relación de gastos en **Excel** con la plantilla oficial.",
+      "Al terminar el viaje se genera la relación de gastos en **Excel** con la plantilla oficial y se envía sola al **jefe del trabajador y a contabilidad**, en un correo que explica lo que necesitan para dar el viaje por listo.",
     ],
     contributions: [
       {
@@ -369,8 +368,8 @@ export const projects: Project[] = [
         text: "Power Automate y SharePoint para las autorizaciones de viaje, la invitación al bot y el archivo de los comprobantes.",
       },
       {
-        icon: "sheet", title: "Reporte en Excel",
-        text: "Relación de gastos generada con la plantilla oficial de la empresa, lista para entregar.",
+        icon: "sheet", title: "Reporte y envío automático",
+        text: "Relación de gastos con la plantilla oficial, lista al terminar el viaje y enviada sola al jefe y a contabilidad, con un correo que explica lo que necesitan para dar el viaje por listo.",
       },
       {
         icon: "shield", title: "Reglas de negocio en el código",
@@ -409,16 +408,18 @@ export const projects: Project[] = [
       { icon: "cloud", label: "Infraestructura", items: "Cloudflare Tunnel" },
     ],
     comparison: [
-      { task: "Registrar un gasto", before: "Guardar el papel y digitarlo después", after: "Enviar la foto y confirmar" },
-      { task: "Leer los datos del comprobante", before: "A mano, uno por uno", after: "IA con visión" },
+      { task: "Registrar un gasto", before: "Fotos sueltas y guardar el papel por si acaso", after: "Enviar la foto y confirmar" },
+      { task: "Llenar el Excel de gastos", before: "El trabajador, a mano", after: "Se genera solo con la plantilla oficial" },
+      { task: "Leer las facturas", before: "Contabilidad, a mano, una por una", after: "IA con visión, confirmada por el trabajador" },
+      { task: "Reportar a contabilidad", before: "Por correo, hasta 2 semanas", after: "Inmediato al terminar el viaje" },
       { task: "Seguimiento de pendientes", before: "Recordar a cada persona", after: "Recordatorio diario automático" },
-      { task: "Cierre del viaje", before: "Manual", after: "Automático al vencer la fecha" },
-      { task: "Relación de gastos", before: "Armar la plantilla a mano", after: "Excel generado con la plantilla oficial" },
+      { task: "Cierre del viaje", before: "Manual", after: "Automático, con envío al jefe y a contabilidad" },
     ],
     impact: [
       "**En producción** y en uso por una empresa de más de 200 empleados.",
-      "Reemplaza la digitación manual de cada comprobante: el trabajador solo envía la foto y confirma.",
-      "Menos costos y riesgos operativos: menos errores de digitación y ningún viaje queda abierto u olvidado.",
+      "**De hasta 2 semanas a inmediato:** la relación de gastos queda lista al terminar el viaje y llega sola al jefe del trabajador y a contabilidad.",
+      "El trabajador ya no llena el Excel a mano ni guarda las facturas por si acaso: envía la foto y confirma, y el comprobante queda archivado en SharePoint.",
+      "Contabilidad ya no lee cada factura a mano: menos reprocesos, menos errores de digitación y ningún viaje queda abierto u olvidado.",
     ],
     challenges: [
       "**Estado de la conversación en un chat:** cada viaje admite un solo gasto sin confirmar a la vez. Ese gasto pendiente es el estado de la conversación, y así el flujo sabe si el siguiente mensaje es una confirmación o una corrección.",
@@ -445,15 +446,15 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/despliegues-automaticos/discord-desplegar.png", alt: "Ilustración de los comandos del bot de Discord y la respuesta a /desplegar" },
       { src: "/projects/despliegues-automaticos/flujo-n8n.png", alt: "Diagrama del flujo de n8n que recibe cada comando de Discord y lo ejecuta" },
-      { src: "/projects/despliegues-automaticos/reversion.png", alt: "Aviso de reversión automática en Discord" },
+      { src: "/projects/despliegues-automaticos/reversion.webp", alt: "Comando /revertir en Discord: confirmación, progreso y resultado", caption: "Prueba real de /revertir en Pruebas: pide confirmar, reinstala el paquete guardado sin compilar y en 14 s el front vuelve a su versión anterior. Se ocultaron nombres internos de AWS." },
     ],
     status: "in-use",
     company: "QORENOVA SAS",
-    period: "2026", // PENDIENTE: mes en que la pusiste en marcha
+    period: "Dic 2026",
     role: "Autor y mantenedor",
     kind: "Iniciativa propia",
     summary:
-      "Por iniciativa propia, construí la herramienta del equipo HIMS para desplegar backs, apps y fronts **con un comando desde Discord**. Desplegar un back pasó de **10–20 minutos a ~1 minuto**, con respaldo, verificación y reversión automáticos.",
+      "Por iniciativa propia, construí la herramienta del equipo HIMS para desplegar backs, apps y fronts **con un comando desde Discord**. Desplegar un back pasó de **10–20 minutos a ~1 minuto**, con respaldo y verificación automáticos, y **/revertir** devuelve un servicio a su versión anterior en segundos, sin compilar.",
     tags: ["PowerShell", "n8n", "Discord", "AWS SSM", "S3", "CloudFront", "IIS", ".NET", "Angular", "Python"],
     metrics: [
       { value: "~1 min", label: "desplegar un back (antes 10–20)" },
@@ -537,7 +538,7 @@ export const projects: Project[] = [
       { task: "Desplegar un back", before: "10 a 20 min", after: "~1 min (90–95 % menos)" },
       { task: "Desplegar un front", before: "5 a 7 min", after: "~2 min (60–70 % menos)" },
       { task: "Atención del desarrollador", before: "Todo el despliegue", after: "Un comando y confirmar" },
-      { task: "Volver a la versión anterior", before: "Repetir el proceso manual", after: "Un comando, sin compilar" },
+      { task: "Volver a la versión anterior", before: "Repetir el proceso manual", after: "Un comando, sin compilar (14 s en un front)" },
       { task: "Varios despliegues", before: "Uno a la vez, por persona", after: "Varios servicios en paralelo" },
     ],
     comparisonNote:
@@ -545,6 +546,7 @@ export const projects: Project[] = [
     impact: [
       "Cada despliegue queda registrado: quién, qué servicio, qué commit, cuándo y con qué resultado.",
       "Menos riesgo: respaldo automático antes de instalar y restauración si el servicio no arranca.",
+      "**Reversión probada:** con /revertir, un front volvió a su versión anterior en **14 segundos**, reinstalando el paquete guardado en ese despliegue, sin compilar.",
     ],
     challenges: [
       "**n8n en Windows no recibía la salida de PowerShell:** el motor escribe la respuesta en un archivo y n8n la lee.",
@@ -606,7 +608,6 @@ export const cv = {
       role: "Desarrollador FullStack",
       company: "QORENOVA SAS",
       type: "Cali, Colombia",
-      // PENDIENTE: confirma los meses exactos de la pausa y del regreso
       period: "Feb 2024 – May 2026 · Sep 2026 – actualidad",
       context:
         "HIMS de Unisalud (Universidad Nacional de Colombia), en producción en sus 4 sedes. Pausé para trabajar en GIGA IT y regresé por contrato de prestación de servicios.",
@@ -615,7 +616,7 @@ export const cv = {
         "Construyo módulos **de punta a punta** con API REST y Entity Framework, desde los requerimientos con el cliente hasta producción.",
         "Conecto microservicios con **RabbitMQ y MassTransit** para mantener los datos consistentes.",
         "Escribo y optimizo consultas SQL, corrijo errores críticos en producción y desarrollo cargas masivas y reportes en Excel y PDF.",
-        "Por iniciativa propia, construí la **herramienta de despliegues del equipo**: un comando en Discord compila, respalda, instala en AWS y verifica. Desplegar un back pasó de **10–20 min a ~1 min**, con reversión automática e historial de cada despliegue.",
+        "Por iniciativa propia, construí la **herramienta de despliegues del equipo**: un comando en Discord compila, respalda, instala en AWS y verifica. Desplegar un back pasó de **10–20 min a ~1 min**, con **/revertir** para volver a la versión anterior en segundos e historial de cada despliegue.",
       ],
       tags: ["C#", ".NET", "API", "SQL", "Oracle", "Angular", "Entity Framework", "Microservicios", "RabbitMQ", "Git"],
       hrBullets: [
@@ -633,14 +634,14 @@ export const cv = {
       context: "",
       bullets: [
         "Identifiqué procesos para automatizar y los convertí en soluciones con **n8n e IA**, reduciendo costos y riesgos para los empleados.",
-        "Construí y entregué un **bot de Telegram para la relación de gastos de viaje**, hoy **en producción para una empresa de más de 200 empleados**: un **agente de IA** con Groq, especializado con prompts, lee los comprobantes y entiende al trabajador en lenguaje natural; maneja varias monedas y genera el Excel con la plantilla oficial, sobre una API en ASP.NET Core 8 y SQL Server.",
+        "Construí y entregué un **bot de Telegram para la relación de gastos de viaje**, hoy **en producción para una empresa de más de 200 empleados**: un **agente de IA** con Groq, especializado con prompts, lee los comprobantes y entiende al trabajador en lenguaje natural; maneja varias monedas y genera el Excel con la plantilla oficial, que llega solo al jefe y a contabilidad al terminar el viaje: el reporte pasó de **hasta 2 semanas a inmediato**. API en ASP.NET Core 8 y SQL Server.",
         "Orquesté el bot y un flujo diario de recordatorios y cierre automático de viajes en n8n, integrado con Power Automate y SharePoint.",
         "Documenté requisitos (IEEE 830) y la arquitectura de las soluciones.",
       ],
       tags: ["C#", "ASP.NET Core", "SQL Server", "n8n", "Groq", "Telegram", "Power Automate", "SharePoint"],
       hrBullets: [
         "Identifiqué tareas manuales y las automaticé con **Inteligencia Artificial** para reducir costos y errores.",
-        "Creé un asistente con **Inteligencia Artificial** en Telegram para reportar gastos de viaje: el empleado envía la foto del recibo o escribe con sus propias palabras, y el sistema registra el gasto y genera el reporte en Excel. Hoy lo usan **más de 200 empleados**.",
+        "Creé un asistente con **Inteligencia Artificial** en Telegram para reportar gastos de viaje: el empleado envía la foto del recibo o escribe con sus propias palabras, y el sistema registra el gasto. Al terminar el viaje, el reporte llega solo al jefe y a contabilidad: lo que antes tomaba **hasta 2 semanas** ahora es inmediato. Hoy lo usan **más de 200 empleados**.",
         "Añadí recordatorios automáticos y el cierre de viajes, conectados con las herramientas de Microsoft 365 de la empresa.",
         "Documenté los requisitos y el funcionamiento de las soluciones.",
       ],
@@ -658,8 +659,8 @@ export const cv = {
   ],
   highlights: [
     { name: "HIMS de Unisalud", meta: "QORENOVA · Universidad Nacional · 2024 – hoy", text: "módulos de facturación, autorizaciones clínicas y contratos, en producción en 4 sedes, con .NET, Oracle y RabbitMQ." },
-    { name: "Bot de gastos de viaje", meta: "GIGA IT · 2026", text: "en producción para 200+ empleados: Telegram, agente de IA con Groq y n8n." },
-    { name: "Herramienta de despliegues", meta: "QORENOVA · 2026", text: "iniciativa propia con Discord, n8n y AWS: de 10–20 min a ~1 min por despliegue." },
+    { name: "Bot de gastos de viaje", meta: "GIGA IT · 2026", text: "en producción para 200+ empleados; el reporte a contabilidad pasó de hasta 2 semanas a inmediato. Telegram, agente de IA con Groq y n8n." },
+    { name: "Herramienta de despliegues", meta: "QORENOVA · Dic 2026", text: "iniciativa propia con Discord, n8n y AWS: de 10–20 min a ~1 min por despliegue." },
   ],
   education: [
     {
@@ -667,6 +668,8 @@ export const cv = {
       place: "Corporación Universitaria Latinoamericana · Barranquilla · Feb 2024",
     },
   ],
-  // PENDIENTE: añade tu nivel de inglés (y otros idiomas)
-  languages: [{ name: "Español", level: "nativo" }],
+  languages: [
+    { name: "Español", level: "nativo" },
+    { name: "Inglés", level: "lectura técnica (documentación)" },
+  ],
 };
