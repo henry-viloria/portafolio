@@ -72,8 +72,7 @@ export const hero = {
     { text: "APIs .NET, Angular e IA" },
     { text: "para procesos reales." },
   ],
-  intro:
-    "Desarrollador full stack con casi 3 años de experiencia. Desarrollo módulos del **HIMS de Unisalud, el ERP de salud de la Universidad Nacional de Colombia,** con C# .NET, Angular y Oracle, y automatizo procesos con **n8n e Inteligencia Artificial** para reducir costos y riesgos operativos.",
+  intro: "Desarrollador full stack con casi 3 años de experiencia en C# .NET, Angular y Oracle. Desarrollo módulos del **HIMS de Unisalud**, el ERP de salud de la **Universidad Nacional de Colombia**, e implemento automatizaciones con **n8n e Inteligencia Artificial** que reducen costos y riesgos operativos.",
   badge: {
     label: "Actualmente en",
     links: [{ text: "QORENOVA SAS" }], // añade url: "https://..." si quieres enlazarla
@@ -97,8 +96,8 @@ export const terminal = {
   projects: "abriendo proyectos…",
   cv: "abriendo cv…",
   contact: "abriendo el correo…",
-  sudo: "permiso denegado. buen intento ;)",
-  rm: "aquí no se borra nada.",
+  sudo: "permiso denegado.",
+  rm: "operación no permitida.",
   notFound: (cmd: string) => `comando no encontrado: ${cmd} — prueba 'help'`,
 };
 
@@ -126,36 +125,35 @@ export type Tone = keyof typeof tones;
 export const profile = {
   kicker: "Perfil",
   title: "APIs, datos y automatización con IA.",
-  intro:
-    "Trabajo desde los requerimientos con el cliente hasta producción. Y cuando veo un proceso repetitivo, propongo automatizarlo: lo hice con los despliegues de mi equipo y con los gastos de viaje.",
+  intro: "Participo en todo el ciclo de desarrollo, desde el levantamiento de requisitos con el cliente hasta la puesta en producción, e identifico procesos repetitivos susceptibles de automatización.",
   specialty: {
     icon: "server" as IconName,
     tone: "azul" as Tone,
     label: "Especialidad",
     title: "Backend .NET y microservicios",
-    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) en el HIMS de Unisalud, en producción en 4 sedes.",
+    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) sobre un sistema en producción en 4 sedes.",
   },
   lanes: [
     {
       icon: "bot" as IconName,
       tone: "lila" as Tone,
       title: "Automatización con IA",
-      text: "Flujos en n8n con agentes de IA, webhooks, bots conversacionales y consultas SQL.",
+      text: "Flujos en n8n con agentes de IA, webhooks y bots conversacionales.",
     },
-    { icon: "code" as IconName, tone: "rosa" as Tone, title: "Frontend Angular", text: "Interfaces en Angular y TypeScript conectadas a APIs REST." },
+    { icon: "code" as IconName, tone: "rosa" as Tone, title: "Frontend Angular", text: "Interfaces en Angular y TypeScript integradas con APIs REST." },
   ],
   proofKicker: "Evidencia corta",
   proof: [
     { name: "QORENOVA", text: "HIMS de Unisalud · U. Nacional", tone: "verde" as Tone },
-    { name: "GIGA IT", text: "bot de gastos para 200+ empleados", tone: "lila" as Tone },
-    { name: "Iniciativa propia", text: "despliegues de 10–20 min a ~1 min", tone: "morado" as Tone },
+    { name: "GIGA IT", text: "Bot de gastos con IA · 200+ empleados", tone: "lila" as Tone },
+    { name: "Iniciativa propia", text: "Despliegues de 10–20 min a ~1 min", tone: "morado" as Tone },
   ],
 };
 
 export const contact = {
   kicker: "Contacto",
-  title: "Hablemos si hay un producto real que construir.",
-  text: "APIs en .NET, interfaces en Angular, automatización con n8n e IA. Barranquilla, Colombia (UTC−5).",
+  title: "Disponible para nuevos proyectos y oportunidades.",
+  text: "Desarrollo de APIs en .NET, interfaces en Angular y automatización con n8n e IA. Barranquilla, Colombia (UTC−5).",
 };
 
 // ─── Proyectos (casos de estudio) ───────────────────────────────
@@ -238,13 +236,13 @@ export const projects: Project[] = [
       { group: "Caja y facturación", src: "/projects/hims-qorenova/facturacion-electronica.webp", alt: "Reporte de facturación electrónica", caption: "Reporte de facturación electrónica: un .zip con los CSV de un día." },
     ],
     modules: {
-      "Trazas de auditoría": "**hims-tracking** registra en todo el sistema quién hizo cada operación, cuándo, desde qué pantalla y qué cambió.",
-      Autorizaciones: "Autorizaciones de servicios clínicos, con búsqueda por afiliado, diagnóstico o proveedor.",
-      "Convenios y contratos": "Contratos con proveedores por periodos, con tarifas, porcentaje ejecutado y alertas de bloqueo.",
-      "Servicios CUPS": "Catálogo de servicios de salud con creación por secciones y cargue masivo desde Excel.",
-      Medicamentos: "Maestro de más de 3.000 medicamentos con códigos CUM, RIPS e IUM, y cargue masivo.",
-      "Planes de beneficios": "Qué servicios y medicamentos cubre cada plan según la escala socioeconómica.",
-      "Caja y facturación": "Uno de los módulos más sensibles por su impacto en los ingresos: pagos combinados, arqueo de caja y reportes de facturación electrónica.",
+      "Trazas de auditoría": "Trazabilidad transversal (**hims-tracking**): registro de cada operación con usuario, fecha, pantalla de origen y campos modificados.",
+      Autorizaciones: "Gestión de autorizaciones de servicios clínicos, con búsqueda por afiliado, diagnóstico o proveedor.",
+      "Convenios y contratos": "Contratos con proveedores por periodos, con tarifas, control de ejecución y alertas de bloqueo.",
+      "Servicios CUPS": "Catálogo de servicios de salud con registro por secciones y cargue masivo desde Excel.",
+      Medicamentos: "Maestro de más de 3.000 medicamentos con codificación CUM, RIPS e IUM y cargue masivo.",
+      "Planes de beneficios": "Cobertura de servicios y medicamentos por plan según la escala socioeconómica.",
+      "Caja y facturación": "Recaudo con medios de pago combinados, arqueo de caja y reportes de facturación electrónica; módulo crítico por su impacto en los ingresos.",
     },
     status: "live",
     company: "QORENOVA SAS",
@@ -254,20 +252,20 @@ export const projects: Project[] = [
     summary:
       "Módulos del **HIMS de Unisalud**, el ERP de salud de la **Universidad Nacional de Colombia**, en producción en sus **4 sedes**. Trabajo en facturación, autorizaciones clínicas y contratos con .NET, Angular y Oracle.",
     tags: ["C# .NET", "Angular", "Oracle", "Entity Framework", "Microservicios", "RabbitMQ", "MassTransit"],
-    note: "En las capturas se ocultaron los nombres e identificaciones de pacientes, los diagnósticos, los nombres de profesionales y datos técnicos internos (IP, usuarios y URLs), por confidencialidad del sector salud.",
+    note: "Por confidencialidad del sector salud, en las capturas se ocultaron datos de pacientes, diagnósticos, profesionales y datos técnicos internos.",
     metrics: [
-      { value: "4", label: "sedes de la Universidad Nacional usan el sistema" },
+      { value: "4", label: "sedes de la Universidad Nacional" },
       { value: "15+", label: "microservicios .NET" },
-      { value: "3", label: "módulos clave en los que desarrollo" },
+      { value: "3", label: "módulos clave a cargo" },
     ],
     context: [
-      "Un HIMS reúne en un solo sistema la operación clínica, administrativa y financiera de una institución de salud. El de Unisalud tiene **más de 15 microservicios .NET** con frontends en Angular, en AWS, y cada usuario elige su sede al entrar.",
+      "Un HIMS integra en un solo sistema la operación clínica, administrativa y financiera de una institución de salud. El de Unisalud se compone de **más de 15 microservicios .NET** con frontends en Angular, desplegados en AWS, y opera por sede.",
     ],
     contributions: [
-      { icon: "layers", title: "Módulos de punta a punta", text: "API REST con Entity Framework y frontend en Angular, desde los requisitos con el cliente hasta producción." },
-      { icon: "network", title: "Microservicios consistentes", text: "Mensajería asíncrona con **RabbitMQ y MassTransit**." },
-      { icon: "zap", title: "Rendimiento y datos", text: "Consultas SQL optimizadas en Oracle, cargas masivas y reportes en Excel y PDF." },
-      { icon: "shield", title: "Soporte en producción", text: "En un sistema de este tamaño cada día llegan casos nuevos: los rastreo entre frontend, microservicios y base de datos, y corrijo los errores críticos en producción." },
+      { icon: "layers", title: "Desarrollo de punta a punta", text: "Levantamiento de requisitos, API REST con Entity Framework, frontend en Angular y puesta en producción." },
+      { icon: "network", title: "Consistencia entre microservicios", text: "Mensajería asíncrona con **RabbitMQ y MassTransit**." },
+      { icon: "zap", title: "Rendimiento y datos", text: "Optimización de consultas SQL en Oracle, cargues masivos y reportes en Excel y PDF." },
+      { icon: "shield", title: "Soporte en producción", text: "Diagnóstico y corrección de incidentes críticos a través de frontend, microservicios y base de datos." },
     ],
     stack: [
       { icon: "server", label: "Backend", items: "C#, .NET, API REST, Entity Framework, Microservicios" },
@@ -302,8 +300,7 @@ export const projects: Project[] = [
     period: "May – Sep 2026",
     role: "Desarrollador Full Stack",
     kind: "Automatización con IA",
-    summary:
-      "Bot de **Telegram** con un **agente de IA** (Groq): el trabajador registra cada gasto de viaje con una foto y, al terminar el viaje, la relación de gastos llega sola a su jefe y a contabilidad. En producción en una empresa de **más de 200 empleados**.",
+    summary: "Bot de **Telegram** con un **agente de IA** (Groq) para el registro de gastos de viaje a partir de la fotografía del comprobante. Al cierre del viaje, la relación de gastos se envía automáticamente al jefe inmediato y a contabilidad. En producción en una empresa de **más de 200 empleados**.",
     tags: ["ASP.NET Core 8", "EF Core", "SQL Server", "n8n", "Agente de IA", "Groq", "Telegram", "Power Automate", "SharePoint"],
     metrics: [
       { value: "200+", label: "empleados de la empresa" },
@@ -312,25 +309,25 @@ export const projects: Project[] = [
       { value: "0", label: "Excel llenados a mano" },
     ],
     context: [
-      "En GIGA IT mi función era automatizar procesos con n8n e IA. La relación de gastos de viaje era de los más manuales: pasaba por el trabajador y por contabilidad, con reprocesos y errores en ambos lados.",
+      "En GIGA IT tenía a cargo la identificación y automatización de procesos con n8n e IA. La relación de gastos de viaje era un proceso manual entre el trabajador y contabilidad, con reprocesos y errores de digitación.",
     ],
     flow: [
-      "**Power Automate** crea la autorización del viaje e invita al trabajador al bot.",
-      "El trabajador envía la foto del comprobante por **Telegram**.",
-      "El **agente de IA** extrae los datos y el trabajador confirma o corrige en lenguaje natural.",
-      "La **API** guarda el gasto y la foto queda en SharePoint. Un flujo diario recuerda pendientes y cierra los viajes vencidos.",
-      "Al cerrar, se genera el **Excel** con la plantilla oficial y se envía al jefe y a contabilidad con lo que necesitan para darlo por listo.",
+      "**Power Automate** registra la autorización del viaje e invita al trabajador al bot.",
+      "El trabajador envía la fotografía del comprobante por **Telegram**.",
+      "El **agente de IA** extrae los datos y el trabajador los confirma o corrige en lenguaje natural.",
+      "La **API** registra el gasto y archiva el comprobante en SharePoint; un flujo diario envía recordatorios y cierra los viajes vencidos.",
+      "Al cierre, se genera la relación en **Excel** con la plantilla oficial y se envía al jefe inmediato y a contabilidad con los requisitos para su aprobación.",
     ],
     contributions: [
-      { icon: "server", title: "API en ASP.NET Core 8", text: "Reglas de negocio de viajes, gastos, recordatorios y cierres, con EF Core y SQL Server." },
-      { icon: "bot", title: "Agente de IA con Groq", text: "Especializado con prompts: lee el comprobante con visión, entiende correcciones en texto libre y solo responde sobre gastos." },
-      { icon: "workflow", title: "Flujos en n8n", text: "La conversación del bot y el flujo diario de recordatorios y cierre." },
-      { icon: "doc", title: "Documentación", text: "Requisitos con el estándar IEEE 830 y arquitectura de la solución." },
+      { icon: "server", title: "API en ASP.NET Core 8", text: "Reglas de negocio de viajes, gastos, recordatorios y cierres con EF Core y SQL Server." },
+      { icon: "bot", title: "Agente de IA con Groq", text: "Especializado mediante prompts: extracción con visión, interpretación de correcciones en lenguaje natural y respuestas limitadas al dominio." },
+      { icon: "workflow", title: "Flujos en n8n", text: "Orquestación de la conversación y del proceso diario de recordatorios y cierre." },
+      { icon: "doc", title: "Documentación", text: "Especificación de requisitos (IEEE 830) y documentación de arquitectura." },
     ],
     decisions: [
-      { icon: "chat", title: "Telegram como canal", text: "Se registra desde el celular, en el momento, sin instalar nada nuevo." },
-      { icon: "workflow", title: "n8n para el chat, la API para las reglas", text: "El flujo se ajusta sin tocar código y las reglas viven en un solo lugar." },
-      { icon: "cpu", title: "Proveedor de IA aislado", text: "Cambiar de modelo solo toca un servicio de la API." },
+      { icon: "chat", title: "Telegram como canal", text: "Registro desde el celular en el momento del gasto, sin instalar aplicaciones nuevas." },
+      { icon: "workflow", title: "Orquestación en n8n, reglas en la API", text: "Flujos ajustables sin cambios de código y lógica de negocio centralizada y testeable." },
+      { icon: "cpu", title: "Proveedor de IA encapsulado", text: "El modelo vive en un único servicio de la API y puede reemplazarse sin afectar el resto." },
     ],
     stack: [
       { icon: "server", label: "Backend", items: "C#, ASP.NET Core 8, EF Core, API REST" },
@@ -350,9 +347,9 @@ export const projects: Project[] = [
     ],
     impact: [],
     challenges: [
-      "**Estado de la conversación:** cada viaje admite un solo gasto sin confirmar; así el flujo sabe si el siguiente mensaje confirma o corrige.",
-      "**Referencias circulares en EF Core** rompían la confirmación: lo resolví con AsNoTracking y protección contra ciclos al serializar.",
-      "**Comandos y correcciones en el mismo chat:** los mensajes con «/» van por otro camino del flujo.",
+      "**Estado conversacional:** un único gasto pendiente por viaje determina si cada mensaje es una confirmación o una corrección.",
+      "**Referencias circulares en EF Core:** resueltas con consultas AsNoTracking y control de ciclos en la serialización.",
+      "**Comandos y correcciones en un mismo chat:** enrutamiento separado para los mensajes que inician con «/».",
     ],
     learnings: [
       "Ingeniería de prompts para especializar un modelo de lenguaje en un proceso de negocio.",
@@ -384,8 +381,7 @@ export const projects: Project[] = [
     period: "Dic 2026",
     role: "Autor y mantenedor",
     kind: "Iniciativa propia",
-    summary:
-      "Por iniciativa propia, construí la herramienta con la que el equipo del HIMS despliega backs y fronts en AWS **con un comando desde Discord**, con respaldo, verificación y reversión.",
+    summary: "Herramienta de iniciativa propia para desplegar los backs y fronts del HIMS en AWS **mediante comandos en Discord**, con respaldo, verificación y reversión automáticos.",
     tags: ["PowerShell", "n8n", "Discord", "AWS SSM", "S3", "CloudFront", "IIS", ".NET", "Angular", "Python"],
     metrics: [
       { value: "~1 min", label: "desplegar un back (antes 10–20)" },
@@ -394,26 +390,26 @@ export const projects: Project[] = [
       { value: "$0", label: "costo en herramientas" },
     ],
     context: [
-      "Cada despliegue era manual: compilar en el PC, subir por FileZilla, entrar a AWS, detener IIS, respaldar, pegar y reiniciar. Dependía de cada persona, con riesgo de errores y sin registro de quién desplegó qué.",
+      "Los despliegues se realizaban manualmente: compilación local, transferencia por FileZilla, acceso a AWS, detención de IIS, respaldo, copia y reinicio. El proceso dependía de cada persona, era propenso a errores y no dejaba trazabilidad.",
     ],
     flow: [
-      "El desarrollador escribe **/desplegar** en el canal del ambiente; **n8n** valida permisos, rama y ambiente, y pide confirmar el commit.",
-      "El motor en **PowerShell** descarga ese commit, compila y quita la configuración del servidor.",
-      "**Backs:** por un túnel de AWS Systems Manager, un receptor respalda, instala en IIS y verifica; si falla, restaura. **Fronts:** sube a S3 e invalida CloudFront.",
-      "Registra quién, qué y cuándo, y guarda el paquete para **/revertir**.",
+      "El desarrollador ejecuta **/desplegar** en el canal del ambiente; **n8n** valida permisos, rama y ambiente, y solicita confirmar el commit.",
+      "Un motor en **PowerShell** descarga el commit, compila y excluye la configuración del servidor.",
+      "**Backs:** a través de un túnel de AWS Systems Manager, un receptor respalda, instala en IIS, verifica y restaura ante fallos. **Fronts:** publicación en S3 e invalidación de CloudFront.",
+      "Cada despliegue queda registrado y su paquete se conserva para **/revertir**.",
     ],
     contributions: [
       { icon: "terminal", title: "Bot de Discord con 6 comandos", text: "/desplegar, /revertir, /estado, /ambiente, /renovar y /ayuda." },
-      { icon: "cpu", title: "Motor en PowerShell", text: "Varios despliegues en paralelo, con bloqueo por servicio." },
-      { icon: "cloud", title: "Receptor en AWS", text: "Instala en IIS sin permisos de administrador y restaura si el servicio no arranca." },
-      { icon: "shield", title: "Seguridad", text: "Secretos solo en variables de entorno y Producción solo desde master, por el líder técnico." },
-      { icon: "eye", title: "Vigilante e historial", text: "Avisa si vence la sesión de AWS o el receptor no responde, y registra cada despliegue." },
-      { icon: "book", title: "Documentación", text: "Guía del equipo, arquitectura, manual técnico y hoja de ruta." },
+      { icon: "cpu", title: "Motor en PowerShell", text: "Despliegues concurrentes con bloqueo por servicio." },
+      { icon: "cloud", title: "Receptor en AWS", text: "Instalación en IIS sin privilegios de administrador, con restauración automática si el servicio no inicia." },
+      { icon: "shield", title: "Seguridad", text: "Secretos en variables de entorno y despliegue a Producción restringido a la rama master y al líder técnico." },
+      { icon: "eye", title: "Monitoreo e historial", text: "Supervisión de la sesión de AWS y del receptor, y registro de cada despliegue." },
+      { icon: "book", title: "Documentación", text: "Guía de uso, arquitectura, manual técnico y hoja de ruta." },
     ],
     decisions: [
-      { icon: "network", title: "Túnel de AWS Systems Manager", text: "No se podían abrir puertos hacia los servidores; el túnel usa el permiso que ya existía." },
-      { icon: "server", title: "Receptor sin ser administrador", text: "Escucha en una dirección que Windows reserva para cualquier usuario y apaga la app con app_offline.htm." },
-      { icon: "workflow", title: "Discord y n8n", text: "El equipo ya trabajaba en Discord, y en n8n otra persona puede ver y ajustar el flujo." },
+      { icon: "network", title: "Túnel de AWS Systems Manager", text: "Conexión sin abrir puertos hacia los servidores, reutilizando los permisos existentes." },
+      { icon: "server", title: "Receptor sin privilegios", text: "URL reservada de Windows y app_offline.htm para operar sin ser administrador del servidor." },
+      { icon: "workflow", title: "Discord y n8n", text: "Integración con el canal que el equipo ya usaba y flujos mantenibles por otros miembros." },
     ],
     stack: [
       { icon: "terminal", label: "Scripts", items: "PowerShell, Python" },
@@ -432,35 +428,39 @@ export const projects: Project[] = [
     comparisonNote: "Tiempos con la herramienta medidos en Pruebas; los manuales son estimados del equipo.",
     impact: [],
     challenges: [
-      "**Discord exige responder en 3 segundos:** el puente contesta de inmediato y luego edita el mensaje con el resultado.",
-      "**Dos backs a la vez chocaban en el mismo puerto del túnel:** cada despliegue busca su propio puerto libre.",
+      "**Límite de 3 segundos de Discord:** respuesta inmediata y edición posterior del mensaje con el resultado.",
+      "**Conflicto de puertos en despliegues concurrentes:** asignación dinámica de un puerto libre por despliegue.",
     ],
-    learnings: [], // PENDIENTE
+    learnings: [
+      "Automatización de despliegues en AWS con Systems Manager, sin exponer puertos.",
+      "Diseño de despliegues seguros: respaldo, verificación y reversión.",
+      "Orquestación de scripts PowerShell desde n8n y bots de Discord.",
+      "Control de concurrencia con bloqueos por servicio.",
+      "Documentación técnica y de adopción para un equipo de desarrollo.",
+    ],
   },
 ];
 
 // ─── CV ─────────────────────────────────────────────────────────
 export const cv = {
   headline: "Desarrollador Full Stack · .NET, Angular e IA",
-  summary:
-    "Desarrollador full stack (.NET y Angular) con casi 3 años de experiencia, la mayor parte en el **HIMS de Unisalud** (Universidad Nacional de Colombia), en producción en 4 sedes. Integro **Inteligencia Artificial** y automatizaciones con **n8n** en procesos reales: construí un bot de gastos que hoy usan más de 200 empleados y una herramienta que bajó los despliegues del equipo de 10–20 min a ~1 min.",
+  summary: "Desarrollador full stack (.NET y Angular) con casi 3 años de experiencia, principalmente en el **HIMS de Unisalud** (Universidad Nacional de Colombia), en producción en 4 sedes. Integro **Inteligencia Artificial** y automatizaciones con **n8n** en procesos de negocio: un bot de gastos en uso por más de 200 empleados y una herramienta que redujo los despliegues de 10–20 min a ~1 min.",
   // Cifras del perfil (4 tarjetas). Solo datos comprobables.
   metrics: [
-    { value: "+200", label: "empleados usan en producción el bot de gastos que construí" },
-    { value: "~1 min", label: "por despliegue de un back con mi herramienta; antes, 10–20 min" },
+    { value: "+200", label: "empleados usan en producción el bot de gastos" },
+    { value: "~1 min", label: "por despliegue de un back (antes, 10–20 min)" },
     { value: "15+", label: "microservicios en el HIMS de Unisalud" },
-    { value: "4 sedes", label: "de la Universidad Nacional usan el HIMS en el que desarrollo" },
+    { value: "4 sedes", label: "de la Universidad Nacional usan el HIMS" },
   ],
   // Versión para RRHH: mismo CV, sin tecnicismos. Se activa con el botón "CV RRHH".
   hr: {
     metrics: [
-      { value: "+200", label: "empleados usan hoy el asistente de gastos que construí" },
-      { value: "~1 min", label: "para publicar un cambio con la herramienta que creé; antes, 10–20 min" },
-      { value: "15+", label: "servicios conectados en el sistema de salud en el que trabajo" },
-      { value: "4 sedes", label: "de la Universidad Nacional de Colombia usan el sistema que desarrollo" },
+      { value: "+200", label: "empleados usan el asistente de gastos" },
+      { value: "~1 min", label: "para publicar un cambio (antes, 10–20 min)" },
+      { value: "15+", label: "servicios integrados en el sistema de salud" },
+      { value: "4 sedes", label: "de la Universidad Nacional de Colombia usan el sistema" },
     ],
-    summary:
-      "Desarrollador de software con casi 3 años de experiencia, la mayor parte construyendo el sistema con el que **Unisalud**, la unidad de salud de la Universidad Nacional de Colombia, gestiona su facturación, sus autorizaciones y sus contratos en 4 sedes. También creo automatizaciones con **Inteligencia Artificial** que ahorran tiempo a los equipos: un asistente para reportar gastos de viaje que hoy usan **más de 200 empleados** y una herramienta que redujo de 10–20 minutos a 1 minuto la publicación de cambios.",
+    summary: "Desarrollador de software con casi 3 años de experiencia, principalmente en el sistema con el que **Unisalud**, la unidad de salud de la Universidad Nacional de Colombia, gestiona su facturación, autorizaciones y contratos en 4 sedes. Además, desarrollo automatizaciones con **Inteligencia Artificial** que ahorran tiempo a los equipos: un asistente de gastos de viaje que usan **más de 200 empleados** y una herramienta que redujo de 10–20 minutos a 1 minuto la publicación de cambios.",
     skills: [
       { label: "Desarrollo de software", items: "Aplicaciones web completas, de la base de datos a la pantalla (C# .NET y Angular)" },
       { label: "Inteligencia Artificial", items: "Asistentes y automatizaciones con IA aplicados a procesos de negocio" },
@@ -484,21 +484,20 @@ export const cv = {
       company: "QORENOVA SAS",
       type: "Cali, Colombia",
       period: "Feb 2024 – May 2026 · Sep 2026 – actualidad",
-      context:
-        "HIMS de Unisalud (Universidad Nacional de Colombia), en producción en sus 4 sedes. Pausé para trabajar en GIGA IT y regresé por contrato de prestación de servicios.",
+      context: "HIMS de Unisalud (Universidad Nacional de Colombia), en producción en 4 sedes. Pausa para trabajar en GIGA IT y reincorporación por prestación de servicios.",
       bullets: [
-        "Desarrollo API y microservicios del **HIMS de Unisalud** (Universidad Nacional de Colombia) con C# .NET, Angular y Oracle, en los módulos de facturación, autorizaciones clínicas y contratos.",
-        "Construyo módulos **de punta a punta** con API REST y Entity Framework, desde los requerimientos con el cliente hasta producción.",
-        "Conecto microservicios con **RabbitMQ y MassTransit** para mantener los datos consistentes.",
-        "Escribo y optimizo consultas SQL, corrijo errores críticos en producción y desarrollo cargas masivas y reportes en Excel y PDF.",
-        "Por iniciativa propia, construí la **herramienta de despliegues del equipo**: un comando en Discord compila, respalda, instala en AWS y verifica. Desplegar un back pasó de **10–20 min a ~1 min**, con **/revertir** para volver a la versión anterior en segundos e historial de cada despliegue.",
+        "Desarrollo de APIs y microservicios del **HIMS de Unisalud** con C# .NET, Angular y Oracle en los módulos de facturación, autorizaciones clínicas y contratos.",
+        "Desarrollo de funcionalidades **de punta a punta**, desde el levantamiento de requisitos hasta producción, con API REST y Entity Framework.",
+        "Integración de microservicios con **RabbitMQ y MassTransit** para garantizar la consistencia de los datos.",
+        "Optimización de consultas SQL, corrección de incidentes críticos en producción, cargues masivos y reportes en Excel y PDF.",
+        "Diseño e implementación, por iniciativa propia, de la **herramienta de despliegues del equipo** con Discord, n8n y AWS: de **10–20 min a ~1 min** por back, con reversión e historial.",
       ],
       tags: ["C#", ".NET", "API", "SQL", "Oracle", "Angular", "Entity Framework", "Microservicios", "RabbitMQ", "Git"],
       hrBullets: [
-        "Desarrollo los módulos de **facturación, autorizaciones clínicas y contratos** del sistema de gestión de Unisalud, la unidad de salud de la Universidad Nacional de Colombia, en uso en sus 4 sedes.",
-        "Llevo cada módulo de principio a fin: reúno los requisitos con el cliente, lo construyo y lo pongo en funcionamiento.",
-        "Atiendo y corrijo fallas críticas, y creo cargues masivos de información y reportes en Excel y PDF.",
-        "Por iniciativa propia, automaticé la publicación de cambios del equipo: pasó de **10–20 minutos a cerca de 1 minuto**, con historial y opción de volver atrás.",
+        "Desarrollo de los módulos de **facturación, autorizaciones clínicas y contratos** del sistema de gestión de Unisalud (Universidad Nacional de Colombia), en uso en 4 sedes.",
+        "Gestión de cada módulo de principio a fin: requisitos con el cliente, construcción y puesta en funcionamiento.",
+        "Atención de fallas críticas, cargues masivos de información y reportes en Excel y PDF.",
+        "Automatización, por iniciativa propia, de la publicación de cambios del equipo: de **10–20 minutos a cerca de 1 minuto**, con historial y reversión.",
       ],
     },
     {
@@ -508,17 +507,17 @@ export const cv = {
       period: "May 2026 – Sep 2026",
       context: "",
       bullets: [
-        "Identifiqué procesos para automatizar y los convertí en soluciones con **n8n e IA**, reduciendo costos y riesgos para los empleados.",
-        "Construí y entregué un **bot de Telegram para la relación de gastos de viaje**, hoy **en producción para una empresa de más de 200 empleados**: un **agente de IA** con Groq, especializado con prompts, lee los comprobantes y entiende al trabajador en lenguaje natural; maneja varias monedas y genera el Excel con la plantilla oficial, que llega solo al jefe y a contabilidad al terminar el viaje: el reporte pasó de **hasta 2 semanas a inmediato**. API en ASP.NET Core 8 y SQL Server.",
-        "Orquesté el bot y un flujo diario de recordatorios y cierre automático de viajes en n8n, integrado con Power Automate y SharePoint.",
-        "Documenté requisitos (IEEE 830) y la arquitectura de las soluciones.",
+        "Identificación y automatización de procesos con **n8n e IA** para reducir costos y riesgos operativos.",
+        "Desarrollo de un **bot de Telegram para la relación de gastos de viaje**, en producción para **más de 200 empleados**: **agente de IA** con Groq especializado mediante prompts, soporte multimoneda y generación del Excel con la plantilla oficial. El reporte a contabilidad pasó de **hasta 2 semanas a inmediato**. API en ASP.NET Core 8 y SQL Server.",
+        "Orquestación del bot y de los recordatorios y cierres automáticos en n8n, integrados con Power Automate y SharePoint.",
+        "Documentación de requisitos (IEEE 830) y de arquitectura.",
       ],
       tags: ["C#", "ASP.NET Core", "SQL Server", "n8n", "Groq", "Telegram", "Power Automate", "SharePoint"],
       hrBullets: [
-        "Identifiqué tareas manuales y las automaticé con **Inteligencia Artificial** para reducir costos y errores.",
-        "Creé un asistente con **Inteligencia Artificial** en Telegram para reportar gastos de viaje: el empleado envía la foto del recibo o escribe con sus propias palabras, y el sistema registra el gasto. Al terminar el viaje, el reporte llega solo al jefe y a contabilidad: lo que antes tomaba **hasta 2 semanas** ahora es inmediato. Hoy lo usan **más de 200 empleados**.",
-        "Añadí recordatorios automáticos y el cierre de viajes, conectados con las herramientas de Microsoft 365 de la empresa.",
-        "Documenté los requisitos y el funcionamiento de las soluciones.",
+        "Identificación de tareas manuales y su automatización con **Inteligencia Artificial** para reducir costos y errores.",
+        "Creación de un asistente con **Inteligencia Artificial** en Telegram para el reporte de gastos de viaje: el empleado envía la foto del recibo y, al terminar el viaje, el reporte llega a su jefe y a contabilidad. El proceso pasó de **hasta 2 semanas a inmediato** y hoy lo usan **más de 200 empleados**.",
+        "Recordatorios automáticos y cierre de viajes integrados con Microsoft 365.",
+        "Documentación de requisitos y del funcionamiento de las soluciones.",
       ],
     },
     {
@@ -527,9 +526,13 @@ export const cv = {
       type: "Prácticas profesionales · Barranquilla",
       period: "May 2023 – Nov 2023",
       context: "",
-      bullets: ["Desarrollé interfaces en Angular con consumo de APIs REST para un software contable."],
+      bullets: [
+        "Desarrollo de interfaces en Angular con consumo de APIs REST para un software contable.",
+      ],
       tags: ["Angular", "TypeScript", "API REST"],
-      hrBullets: ["Desarrollé pantallas de un software contable."],
+      hrBullets: [
+        "Desarrollo de pantallas para un software contable.",
+      ],
     },
   ],
   highlights: [
