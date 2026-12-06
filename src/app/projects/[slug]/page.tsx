@@ -136,7 +136,11 @@ export default async function ProjectPage({ params }: Props) {
       ),
     },
     p.flow?.length && { title: "Cómo funciona", icon: "steps", body: <Steps items={p.flow} /> },
-    gallery.length > 0 && { title: "Imágenes", icon: "image", body: <Gallery items={gallery} /> },
+    gallery.length > 0 && {
+      title: gallery.some((g) => g.group) ? "Módulos" : "Imágenes",
+      icon: gallery.some((g) => g.group) ? "layers" : "image",
+      body: <Gallery items={gallery} summaries={p.modules} />,
+    },
     p.contributions.length > 0 && { title: "Qué hice", icon: "wrench", body: <Cards items={p.contributions} /> },
     p.decisions?.length && { title: "Decisiones de diseño", icon: "idea", body: <Cards items={p.decisions} /> },
     p.stack.length > 0 && { title: "Tecnologías", icon: "code", body: <TechGroups groups={p.stack} /> },

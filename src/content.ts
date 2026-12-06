@@ -169,6 +169,7 @@ export type Project = {
   tone?: Tone; // color del área (ver tones)
   cover?: string; // imagen propia de portada (reemplaza la ilustración), p. ej. "/projects/<slug>/portada.png"
   gallery?: { src: string; alt: string; caption?: string; group?: string }[]; // capturas del proyecto (group = módulo)
+  modules?: Record<string, string>; // resumen corto de cada módulo (group de la galería); se despliega para ver sus imágenes
   initials?: string; // iniciales a mostrar si no hay icono ni logo
   logo?: string; // ruta en /public
   status?: ProjectStatus; // si no lo sabes, quítalo y no se muestra
@@ -236,6 +237,15 @@ export const projects: Project[] = [
       { group: "Caja y facturación", src: "/projects/hims-qorenova/caja-arqueo.webp", alt: "Reporte en PDF del arqueo de caja", caption: "Reporte en PDF: arqueo de caja y detalle de copagos y moderadoras." },
       { group: "Caja y facturación", src: "/projects/hims-qorenova/facturacion-electronica.webp", alt: "Reporte de facturación electrónica", caption: "Reporte de facturación electrónica: un .zip con los CSV de un día." },
     ],
+    modules: {
+      "Trazas de auditoría": "**hims-tracking** registra en todo el sistema quién hizo cada operación, cuándo, desde qué pantalla y qué cambió.",
+      Autorizaciones: "Autorizaciones de servicios clínicos, con búsqueda por afiliado, diagnóstico o proveedor.",
+      "Convenios y contratos": "Contratos con proveedores por periodos, con tarifas, porcentaje ejecutado y alertas de bloqueo.",
+      "Servicios CUPS": "Catálogo de servicios de salud con creación por secciones y cargue masivo desde Excel.",
+      Medicamentos: "Maestro de más de 3.000 medicamentos con códigos CUM, RIPS e IUM, y cargue masivo.",
+      "Planes de beneficios": "Qué servicios y medicamentos cubre cada plan según la escala socioeconómica.",
+      "Caja y facturación": "Uno de los módulos más sensibles por su impacto en los ingresos: pagos combinados, arqueo de caja y reportes de facturación electrónica.",
+    },
     status: "live",
     company: "QORENOVA SAS",
     period: "2024 – hoy",
@@ -254,10 +264,7 @@ export const projects: Project[] = [
       "Un HIMS reúne en un solo sistema la operación clínica, administrativa y financiera de una institución de salud. El de Unisalud tiene **más de 15 microservicios .NET** con frontends en Angular, en AWS, y cada usuario elige su sede al entrar.",
     ],
     contributions: [
-      { icon: "receipt", title: "Facturación y caja", text: "Uno de los módulos más sensibles del sistema por su impacto directo en los ingresos." },
-      { icon: "clipboard", title: "Autorizaciones clínicas", text: "Gestión de las autorizaciones de servicios clínicos." },
-      { icon: "contract", title: "Contratos", text: "Contratos con proveedores por periodos, tarifas y sus reglas de negocio." },
-      { icon: "history", title: "Trazas de auditoría", text: "**hims-tracking**: quién hizo cada operación, cuándo, desde dónde y qué cambió." },
+      { icon: "layers", title: "Módulos de punta a punta", text: "API REST con Entity Framework y frontend en Angular, desde los requisitos con el cliente hasta producción." },
       { icon: "network", title: "Microservicios consistentes", text: "Mensajería asíncrona con **RabbitMQ y MassTransit**." },
       { icon: "zap", title: "Rendimiento y datos", text: "Consultas SQL en Oracle, errores críticos en producción, cargas masivas y reportes en Excel y PDF." },
     ],

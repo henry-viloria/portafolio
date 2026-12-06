@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import Icon from "@/components/Icon";
+import Rich from "@/components/Rich";
 
 export type GalleryItem = { src: string; alt: string; caption?: string; group?: string; ready: boolean };
 
@@ -22,11 +23,12 @@ function Frame({ children }: { children: React.ReactNode }) {
 
 /**
  * Capturas del proyecto, agrupadas por módulo.
+ * - Con grupos (módulos): cada uno se despliega al hacer clic y muestra su resumen.
  * - La primera de cada grupo va a todo el ancho; las demás, en dos columnas.
  * - Al hacer clic se abre un visor con flechas y teclado.
  * - Las pendientes (sin archivo) solo llegan aquí en desarrollo.
  */
-export default function Gallery({ items }: { items: GalleryItem[] }) {
+export default function Gallery({ items, summaries }: { items: GalleryItem[]; summaries?: Record<string, string> }) {
   const ready = items.filter((g) => g.ready);
   const [open, setOpen] = useState<number | null>(null);
 
@@ -59,72 +61,97 @@ export default function Gallery({ items }: { items: GalleryItem[] }) {
   }, [open, move]);
 
   const current = open === null ? null : ready[open];
+  const hasGroups = groups.some((g) => g.name);
+
+  const renderGrid = (grp: { items: GalleryItem[] }) => (
+    <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
+      {grp.items.map((g, i) => {
+        const wide = i === 0;
+        return (
+          <figure key={g.src} className={wide ? "sm:col-span-2" : ""}>
+            {g.ready ? (
+              <button
+                type="button"
+                onClick={() => setOpen(ready.indexOf(g))}
+                className="group/shot block w-full cursor-zoom-in text-left"
+                aria-label={`Ampliar: ${g.alt}`}
+              >
+                <Frame>
+                  {wide ? (
+                    <Image
+                      src={g.src}
+                      alt={g.alt}
+                      width={1600}
+                      height={800}
+                      sizes="(min-width: 768px) 720px, 100vw"
+                      className="h-auto w-full"
+                    />
+                  ) : (
+                    <div className="relative aspect-[16/10]">
+                      <Image
+                        src={g.src}
+                        alt={g.alt}
+                        fill
+                        sizes="(min-width: 768px) 360px, 100vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
+                </Frame>
+              </button>
+            ) : (
+              <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-zinc-800 p-6 text-center">
+                <Icon name="image" className="h-6 w-6 text-zinc-600" />
+                <p className="max-w-xs text-sm text-zinc-400">{g.alt}</p>
+                <p className="break-all font-mono text-[11px] text-zinc-600">public{g.src}</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-zinc-700">
+                  Pendiente · solo visible en desarrollo
+                </p>
+              </div>
+            )}
+            {g.ready && (
+              <figcaption className="mt-2.5 text-xs leading-relaxed text-zinc-500">{g.caption ?? g.alt}</figcaption>
+            )}
+          </figure>
+        );
+      })}
+    </div>
+  );
 
   return (
     <>
-      <div className="space-y-12">
-        {groups.map((grp, gi) => (
-          <div key={grp.name ?? gi}>
-            {grp.name && (
-              <p className="mb-4 flex items-baseline gap-2 text-sm font-medium text-zinc-200">
-                {grp.name}
-                <span className="font-mono text-xs text-zinc-600">{grp.items.length}</span>
-              </p>
-            )}
-            <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
-              {grp.items.map((g, i) => {
-                const wide = i === 0;
-                return (
-                  <figure key={g.src} className={wide ? "sm:col-span-2" : ""}>
-                    {g.ready ? (
-                      <button
-                        type="button"
-                        onClick={() => setOpen(ready.indexOf(g))}
-                        className="group/shot block w-full cursor-zoom-in text-left"
-                        aria-label={`Ampliar: ${g.alt}`}
-                      >
-                        <Frame>
-                          {wide ? (
-                            <Image
-                              src={g.src}
-                              alt={g.alt}
-                              width={1600}
-                              height={800}
-                              sizes="(min-width: 768px) 720px, 100vw"
-                              className="h-auto w-full"
-                            />
-                          ) : (
-                            <div className="relative aspect-[16/10]">
-                              <Image
-                                src={g.src}
-                                alt={g.alt}
-                                fill
-                                sizes="(min-width: 768px) 360px, 100vw"
-                                className="object-contain"
-                              />
-                            </div>
-                          )}
-                        </Frame>
-                      </button>
-                    ) : (
-                      <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-zinc-800 p-6 text-center">
-                        <Icon name="image" className="h-6 w-6 text-zinc-600" />
-                        <p className="max-w-xs text-sm text-zinc-400">{g.alt}</p>
-                        <p className="break-all font-mono text-[11px] text-zinc-600">public{g.src}</p>
-                        <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-zinc-700">
-                          Pendiente · solo visible en desarrollo
-                        </p>
-                      </div>
-                    )}
-                    {g.ready && (
-                      <figcaption className="mt-2.5 text-xs leading-relaxed text-zinc-500">{g.caption ?? g.alt}</figcaption>
-                    )}
-                  </figure>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+      <div className={hasGroups ? "divide-y divide-zinc-900 border-y border-zinc-900" : "space-y-12"}>
+        {groups.map((grp, gi) =>
+          grp.name ? (
+            <details key={grp.name} className="group/acc">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                <div className="min-w-0">
+                  <p className="flex flex-wrap items-baseline gap-x-2 font-medium text-zinc-100">
+                    {grp.name}
+                    <span className="font-mono text-xs font-normal text-zinc-600">
+                      {grp.items.length} {grp.items.length === 1 ? "imagen" : "imágenes"}
+                    </span>
+                  </p>
+                  {summaries?.[grp.name] && (
+                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                      <Rich text={summaries[grp.name]} />
+                    </p>
+                  )}
+                </div>
+                <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-medium text-accent">
+                  <span className="group-open/acc:hidden">Ver</span>
+                  <span className="hidden group-open/acc:inline">Ocultar</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden className="h-4 w-4 transition-transform group-open/acc:rotate-180">
+                    <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </summary>
+              <div className="pb-8 pt-1">{renderGrid(grp)}</div>
+            </details>
+          ) : (
+            <div key={gi}>{renderGrid(grp)}</div>
+          ),
+        )}
       </div>
 
       {/* Visor */}
