@@ -1,4 +1,10 @@
+import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
 import { site } from "@/content";
+
+const socialIcons: Record<string, LucideIcon> = { LinkedIn: Linkedin, GitHub: Github };
+
+const iconLink =
+  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white";
 
 export default function Footer() {
   return (
@@ -7,20 +13,17 @@ export default function Footer() {
         <p className="text-sm text-zinc-500">
           © {new Date().getFullYear()} {site.name}
         </p>
-        <div className="flex items-center gap-5 text-sm">
-          {site.socials.map((s) => (
-            <a
-              key={s.url}
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-zinc-500 transition-colors hover:text-zinc-200"
-            >
-              {s.label}
-            </a>
-          ))}
-          <a href={`mailto:${site.email}`} className="text-zinc-500 transition-colors hover:text-zinc-200">
-            Email
+        <div className="flex items-center gap-3">
+          {site.socials.map((s) => {
+            const Ico = socialIcons[s.label];
+            return (
+              <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label} className={iconLink}>
+                {Ico ? <Ico className="h-4 w-4" /> : <span className="text-xs">{s.label}</span>}
+              </a>
+            );
+          })}
+          <a href={`mailto:${site.email}`} aria-label="Email" title={site.email} className={iconLink}>
+            <Mail className="h-4 w-4" />
           </a>
         </div>
       </div>

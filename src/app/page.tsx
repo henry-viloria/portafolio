@@ -8,6 +8,7 @@ import TerminalPrompt from "@/components/TerminalPrompt";
 import Counter from "@/components/Counter";
 import Reveal from "@/components/Reveal";
 import Rich from "@/components/Rich";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -252,6 +253,24 @@ export default function Home() {
                 <span className="decoration-zinc-700 underline-offset-8 group-hover:underline">{site.email}</span>
                 <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
               </a>
+              <div className="mt-5 flex gap-3 md:justify-end">
+                {[
+                  { label: "Email", href: `mailto:${site.email}`, Ico: Mail },
+                  ...(site.phone ? [{ label: "Teléfono", href: `tel:${site.phone.replace(/s/g, "")}`, Ico: Phone }] : []),
+                  ...site.socials.map((so) => ({ label: so.label, href: so.url, Ico: so.label === "GitHub" ? Github : Linkedin })),
+                ].map(({ label, href, Ico }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-800 text-zinc-300 transition-colors hover:border-accent/60 hover:text-accent"
+                  >
+                    <Ico className="h-[18px] w-[18px]" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>

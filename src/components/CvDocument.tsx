@@ -28,7 +28,7 @@ function cvAsText(mode: Mode) {
   return [
     site.fullName,
     cv.headline,
-    [site.email, site.phone, site.domain, ...site.socials.map((s) => s.url.replace(/^https?:\/\/(www\.)?/, ""))]
+    [site.email, site.phone, ...site.socials.map((s) => s.url.replace(/^https?:\/\/(www\.)?/, ""))]
       .filter(Boolean)
       .join(" · "),
     [site.location, ...site.availability].join(" · "),
@@ -126,9 +126,6 @@ export default function CvDocument() {
           </a>,
         ]
       : []),
-    <a key="w" href={site.url} className={link}>
-      {site.domain}
-    </a>,
     ...site.socials.map((s) => (
       <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className={link}>
         {s.url.replace(/^https?:\/\/(www\.)?/, "")}

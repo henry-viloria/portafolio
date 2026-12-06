@@ -50,7 +50,7 @@ export const site = {
   //   azul "96 165 250" · violeta "167 139 250" · ámbar "251 191 36" · rosa "244 114 182"
   accentRgb: "96 165 250",
   location: "Barranquilla, Colombia (UTC−5)",
-  availability: ["Remoto o presencial en Barranquilla", "Cualquier tipo de contrato"],
+  availability: ["Remoto o presencial en Barranquilla", "Abierto a propuestas", "Disponibilidad inmediata"],
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/henry-viloria" },
     // PENDIENTE: { label: "GitHub", url: "https://github.com/tu-usuario" },
@@ -65,7 +65,7 @@ export const nav = [
 
 // ─── Portada ────────────────────────────────────────────────────
 export const hero = {
-  promptUser: `henry@${site.domain}`,
+  promptUser: "henry@portafolio",
   initialCommand: "whoami",
   title: [
     { text: "Construyo software:", muted: true },
@@ -153,7 +153,7 @@ export const profile = {
 export const contact = {
   kicker: "Contacto",
   title: "Disponible para nuevos proyectos y oportunidades.",
-  text: "Desarrollo de APIs en .NET, interfaces en Angular y automatización con n8n e IA. Barranquilla, Colombia (UTC−5).",
+  text: "Abierto a propuestas en desarrollo full stack con .NET y Angular, integración de Inteligencia Artificial y automatización de procesos. Disponibilidad inmediata, remoto o presencial en Barranquilla.",
 };
 
 // ─── Proyectos (casos de estudio) ───────────────────────────────
