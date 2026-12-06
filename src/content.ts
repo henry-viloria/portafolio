@@ -266,7 +266,8 @@ export const projects: Project[] = [
     contributions: [
       { icon: "layers", title: "Módulos de punta a punta", text: "API REST con Entity Framework y frontend en Angular, desde los requisitos con el cliente hasta producción." },
       { icon: "network", title: "Microservicios consistentes", text: "Mensajería asíncrona con **RabbitMQ y MassTransit**." },
-      { icon: "zap", title: "Rendimiento y datos", text: "Consultas SQL en Oracle, errores críticos en producción, cargas masivas y reportes en Excel y PDF." },
+      { icon: "zap", title: "Rendimiento y datos", text: "Consultas SQL optimizadas en Oracle, cargas masivas y reportes en Excel y PDF." },
+      { icon: "shield", title: "Soporte en producción", text: "En un sistema de este tamaño cada día llegan casos nuevos: los rastreo entre frontend, microservicios y base de datos, y corrijo los errores críticos en producción." },
     ],
     stack: [
       { icon: "server", label: "Backend", items: "C#, .NET, API REST, Entity Framework, Microservicios" },
@@ -278,7 +279,7 @@ export const projects: Project[] = [
       { icon: "branch", label: "Herramientas", items: "Git" },
     ],
     impact: [],
-    challenges: ["Mantener los datos consistentes entre microservicios que se comunican de forma asíncrona."],
+    challenges: [],
     learnings: [],
   },
 
