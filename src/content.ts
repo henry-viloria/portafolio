@@ -224,7 +224,7 @@ export const services = {
     {
       icon: "network" as IconName,
       need: "Que tus sistemas se hablen entre sí",
-      solution: "Integración de sistemas mediante APIs, webhooks y automatizaciones, sin importar la plataforma.",
+      solution: "Integración de sistemas mediante APIs, webhooks y automatizaciones, previa evaluación técnica de cada plataforma.",
       audiences: ["empresas", "proyectos"] as Audience[],
       proof: { label: "Despliegues en AWS con 1 comando", href: "/projects/despliegues-automaticos" },
     },
