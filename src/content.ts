@@ -532,7 +532,7 @@ export const cv = {
       { label: "Inteligencia Artificial", items: "Asistentes y automatizaciones con IA aplicados a procesos de negocio" },
       { label: "Automatización", items: "Flujos que conectan las herramientas de la empresa (n8n, Power Automate, Telegram, Discord)" },
       { label: "Nube", items: "Publicación y operación de sistemas en AWS" },
-      { label: "Forma de trabajo", items: "Metodologías ágiles (Scrum y Kanban), trato directo con el cliente y documentación" },
+      { label: "Forma de trabajo", items: "Metodologías ágiles (Scrum y Kanban) con Jira, trato directo con el cliente y documentación" },
     ],
   },
   skills: [
@@ -542,7 +542,7 @@ export const cv = {
     { label: "Automatización", items: "n8n, hiperautomatización, webhooks, bots de Telegram y Discord, Power Automate" },
     { label: "DevOps y nube", items: "AWS (Systems Manager, S3, CloudFront), IIS, PowerShell, despliegue automático" },
     { label: "Bases de datos", items: "SQL, SQL Server, Oracle" },
-    { label: "Prácticas", items: "Git, Scrum, Kanban, documentación IEEE 830" },
+    { label: "Prácticas", items: "Git, Jira, Scrum, Kanban, documentación IEEE 830" },
   ],
   experience: [
     {
