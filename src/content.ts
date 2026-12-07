@@ -53,7 +53,7 @@ export const site = {
   availability: ["Remoto o presencial en Barranquilla", "Abierto a propuestas", "Disponibilidad inmediata"],
   socials: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/henry-viloria" },
-    // PENDIENTE: { label: "GitHub", url: "https://github.com/tu-usuario" },
+    { label: "GitHub", url: "https://github.com/henry-viloria" },
   ],
 };
 
