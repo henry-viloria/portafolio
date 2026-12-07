@@ -26,12 +26,17 @@ export const site = {
   email: "henrimavi123@gmail.com",
   phone: "+57 301 801 3207", // déjalo vacío ("") si no quieres publicarlo en la web
   role: "Desarrollador Full Stack",
-  tagline: "Desarrollador Full Stack .NET, Angular e IA",
+  // Título de la pestaña y de la vista previa al compartir: "Henry Viloria | <tagline>"
+  tagline: "Software a la medida, automatización e IA",
+  // Descripción para Google y la vista previa al compartir (ideal: menos de 160 caracteres).
   description:
-    "Portfolio de Henry Viloria: desarrollador full stack (.NET y Angular) en el HIMS de Unisalud (Universidad Nacional de Colombia), que integra Inteligencia Artificial y automatización con n8n en procesos reales de negocio.",
+    "Desarrollador full stack en Barranquilla. Software a la medida, automatización de procesos e Inteligencia Artificial para negocios, empresas y proyectos.",
   keywords: [
     "Henry Viloria",
     "Henry de Jesús Viloria",
+    "Software a la medida",
+    "Automatización de procesos",
+    "Desarrollador en Barranquilla",
     "Desarrollador Full Stack",
     "C# .NET",
     "Angular",
@@ -72,20 +77,21 @@ export const hero = {
     { text: "con .NET, Angular e IA" },
     { text: "que automatiza procesos." },
   ],
-  intro: "Desarrollador full stack especializado en **backend .NET, microservicios y automatización con Inteligencia Artificial**. Casi 3 años construyendo software en producción para el sector salud.",
+  intro: "Desarrollo **sistemas web, automatizaciones e integraciones con Inteligencia Artificial** para negocios, empresas y proyectos. Casi 3 años construyendo software que se usa en producción.",
   badge: {
     label: "Actualmente en",
     links: [{ text: "QORENOVA SAS" }], // añade url: "https://..." si quieres enlazarla
   } as { label: string; links: { text: string; url?: string }[] } | null,
-  ctas: [
-    { label: "cd proyectos", href: "/projects", primary: true },
-    { label: "contacto", href: "/#contacto", primary: false },
-  ],
-  // Cifras reales y verificables. Admite 3 o 4.
+  // Botón principal: WhatsApp (mensaje en contact.client.whatsappMessage). Secundario: servicios.
+  ctas: {
+    whatsapp: "Escribir por WhatsApp",
+    secondary: { label: "Ver servicios", href: "/servicios" },
+  },
+  // Cifras reales y verificables, en lenguaje de cliente. Admite 3 o 4.
   stats: [
-    { value: 3, prefix: "~", suffix: "", label: "años de experiencia" },
-    { value: 90, prefix: "−", suffix: "%", label: "tiempo para desplegar un back" },
-    { value: 17, prefix: "", suffix: "", label: "microservicios con despliegue automático" },
+    { value: 3, prefix: "~", suffix: "", label: "años construyendo software" },
+    { value: 200, prefix: "+", suffix: "", label: "empleados usan el asistente de gastos con IA" },
+    { value: 4, prefix: "", suffix: "", label: "sedes del país usan el sistema de salud" },
   ],
 };
 

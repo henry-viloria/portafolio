@@ -74,22 +74,25 @@ export default function Home() {
                 )}
               </div>
 
-              <div className="up mt-9 flex flex-wrap items-center gap-3 font-mono text-[13px]" style={delay(600)}>
-                {hero.ctas.map((cta) => (
-                  <Link
-                    key={cta.label}
-                    href={cta.href}
-                    className={`group inline-flex h-11 items-center gap-2 rounded-md border px-4 transition-colors ${
-                      cta.primary
-                        ? "border-zinc-800/90 bg-zinc-950/80 text-zinc-300 hover:border-zinc-700 hover:text-white"
-                        : "border-zinc-900 bg-zinc-950/45 text-zinc-500 hover:border-zinc-800 hover:text-zinc-300"
-                    }`}
+              <div className="up mt-9 flex flex-wrap items-center gap-3" style={delay(600)}>
+                {site.phone && (
+                  <a
+                    href={`https://wa.me/${site.phone.replace(/\D/g, "")}?text=${encodeURIComponent(contact.client.whatsappMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 items-center gap-2 rounded-xl bg-zinc-100 px-5 text-[0.95rem] font-semibold text-black transition-colors hover:bg-white"
                   >
-                    <span className="text-accent">➜</span>
-                    <span>{cta.label}</span>
-                    <span className="h-px w-7 origin-left scale-x-0 bg-accent/60 transition-transform duration-300 group-hover:scale-x-100" />
-                  </Link>
-                ))}
+                    <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
+                    {hero.ctas.whatsapp}
+                  </a>
+                )}
+                <Link
+                  href={hero.ctas.secondary.href}
+                  className="group inline-flex h-12 items-center gap-2 rounded-xl border border-zinc-700 px-5 text-[0.95rem] font-semibold text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
+                >
+                  {hero.ctas.secondary.label}
+                  <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
+                </Link>
               </div>
             </div>
 

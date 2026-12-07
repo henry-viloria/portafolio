@@ -71,3 +71,12 @@ node scripts/generar-cv.mjs https://henry-viloria.vercel.app
 
 La URL agrega el enlace al portafolio en el encabezado del PDF. La plantilla está en
 `src/app/cv-imprimir/` y solo existe en desarrollo.
+
+## Imagen al compartir el enlace
+
+La vista previa de WhatsApp, LinkedIn, etc. es `src/app/opengraph-image.png` (1200×630).
+Para regenerarla después de cambiar el texto o la foto:
+
+```
+node scripts/generar-og.mjs
+```
