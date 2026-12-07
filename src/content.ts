@@ -121,29 +121,6 @@ export const tones = {
 } as const;
 export type Tone = keyof typeof tones;
 
-export const profile = {
-  kicker: "Sobre mí",
-  title: "Analizo el problema, entiendo el proceso y construyo soluciones que funcionan.",
-  // Se muestra al inicio del CV (/cv).
-  strengths: [
-    {
-      icon: "clipboard" as IconName,
-      title: "Del requerimiento a producción",
-      text: "Comprendo las necesidades del cliente, analizo los procesos y participo en el desarrollo, documentación e implementación de soluciones.",
-    },
-    {
-      icon: "idea" as IconName,
-      title: "Iniciativa y mejora continua",
-      text: "Identifico tareas repetitivas y oportunidades de mejora, proponiendo herramientas y automatizaciones que optimizan el trabajo del equipo.",
-    },
-    {
-      icon: "trend" as IconName,
-      title: "Aprendizaje aplicado",
-      text: "Incorporo nuevas tecnologías a proyectos reales, como inteligencia artificial y n8n para automatizar procesos.",
-    },
-  ],
-};
-
 export const contact = {
   kicker: "Contacto",
   title: "Disponible para nuevos proyectos y oportunidades.",
