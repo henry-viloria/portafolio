@@ -58,3 +58,16 @@ src/
     sitemap.ts, robots.ts ← SEO
   components/             ← cabecera, terminal, contador, animaciones…
 ```
+
+## CV en PDF
+
+El botón **Descargar PDF** de `/cv` baja `public/descargas/Henry-Viloria-CV.pdf` (o la versión RRHH),
+con el formato de una columna. Después de cambiar el CV en `src/content.ts`, vuelve a generarlos:
+
+```powershell
+npm run dev
+node scripts/generar-cv.mjs https://TU-PORTAFOLIO.vercel.app
+```
+
+La URL agrega el enlace al portafolio en el encabezado del PDF. La plantilla está en
+`src/app/cv-imprimir/` y solo existe en desarrollo.

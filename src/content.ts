@@ -44,8 +44,7 @@ export const site = {
     "Barranquilla",
     "Colombia",
   ],
-  // PENDIENTE: copia tu foto a public/ (p. ej. public/portrait.jpg) y cambia la ruta:
-  portrait: "/portrait.svg",
+  portrait: "/portrait.webp",
   // Color de acento en formato "R G B". Ejemplos:
   //   azul "96 165 250" · violeta "167 139 250" · ámbar "251 191 36" · rosa "244 114 182"
   accentRgb: "96 165 250",

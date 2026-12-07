@@ -144,7 +144,7 @@ export default function CvDocument() {
             width={192}
             height={192}
             unoptimized={site.portrait.endsWith(".svg")}
-            className="aspect-square h-20 w-20 shrink-0 rounded-full border-2 border-zinc-700 object-cover md:h-24 md:w-24"
+            className="aspect-square h-20 w-20 shrink-0 rounded-full border-2 border-zinc-700 object-cover object-top md:h-24 md:w-24"
           />
           <div className="min-w-0">
             <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl md:leading-tight">{site.fullName}</h1>
@@ -153,10 +153,15 @@ export default function CvDocument() {
         </div>
 
         <div className="no-print flex flex-wrap gap-2 md:shrink-0 md:pt-4">
-          <button type="button" onClick={() => window.print()} className={`${btn} bg-zinc-100 text-black hover:bg-white`}>
+          {/* PDF generado con scripts/generar-cv.mjs (formato de una columna). */}
+          <a
+            href={mode === "hr" ? "/descargas/Henry-Viloria-CV-RRHH.pdf" : "/descargas/Henry-Viloria-CV.pdf"}
+            download={mode === "hr" ? "CV - Henry Viloria (RRHH).pdf" : "CV - Henry Viloria.pdf"}
+            className={`${btn} bg-zinc-100 text-black hover:bg-white`}
+          >
             <Download className="h-[18px] w-[18px]" strokeWidth={2} />
             Descargar PDF
-          </button>
+          </a>
           <button
             type="button"
             onClick={toggle}
