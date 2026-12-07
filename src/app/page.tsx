@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
-import { contact, hero, profile, projects, site } from "@/content";
+import { contact, hero, profile, projects, services, site, workProcess } from "@/content";
 import Icon from "@/components/Icon";
 import { ProjectCard } from "@/components/ProjectBits";
 import TerminalPrompt from "@/components/TerminalPrompt";
 import Counter from "@/components/Counter";
 import Reveal from "@/components/Reveal";
 import Rich from "@/components/Rich";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { FileText, Github, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -131,6 +131,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ─── Servicios ────────────────────────────────────── */}
+      <section id="servicios" className="scroll-mt-20 border-t border-zinc-800/90">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <Reveal>
+            <p className="kicker">{services.kicker}</p>
+            <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+              {services.title}
+            </h2>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {services.items.map((s, i) => (
+              <Reveal key={s.title} delay={i * 80} className="h-full">
+                <div className="flex h-full flex-col rounded-2xl border border-zinc-800/90 bg-zinc-950/60 p-6 transition-colors hover:border-zinc-700">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/30 bg-accent/10">
+                    <Icon name={s.icon} className="h-5 w-5 text-accent" />
+                  </span>
+                  <h3 className="mt-5 text-[1.08rem] font-extrabold leading-snug tracking-[-0.01em] text-white">{s.title}</h3>
+                  <p className="mt-2.5 flex-1 text-[0.92rem] leading-relaxed text-zinc-400">{s.text}</p>
+                  <Link
+                    href={s.proof.href}
+                    className="group mt-6 inline-flex items-center gap-2 border-t border-zinc-800/80 pt-4 text-[0.85rem] text-zinc-500 transition-colors hover:text-zinc-200"
+                  >
+                    <span>
+                      Caso real: <span className="font-semibold text-zinc-300 group-hover:text-white">{s.proof.label}</span>
+                    </span>
+                    <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
+                  </Link>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ─── Perfil ───────────────────────────────────────── */}
       <div className="border-t border-zinc-800/90 bg-[#030303]">
         <section id="perfil" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
@@ -234,29 +269,50 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ─── Cómo trabajo ─────────────────────────────────── */}
+      <div className="border-y border-zinc-800/90 bg-[#030303]">
+        <section id="como-trabajo" className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+          <Reveal>
+            <p className="kicker">{workProcess.kicker}</p>
+            <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+              {workProcess.title}
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {workProcess.steps.map((st, i) => (
+              <Reveal key={st.title} delay={i * 80}>
+                <div className="border-t border-zinc-800 pt-5">
+                  <span className="font-mono text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 text-[1.02rem] font-extrabold tracking-[-0.01em] text-white">{st.title}</h3>
+                  <p className="mt-2 text-[0.9rem] leading-relaxed text-zinc-400">{st.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      </div>
+
       {/* ─── Contacto ─────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-6 pb-12 pt-10 md:pt-16">
+      <section id="contacto" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-16 md:pt-24">
         <Reveal>
-          <div className="grid gap-8 border-t border-zinc-800/80 pt-10 md:grid-cols-[minmax(0,0.9fr)_minmax(18rem,0.55fr)] md:items-end md:pt-12">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)] md:gap-14">
             <div>
               <p className="kicker">{contact.kicker}</p>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-white md:text-4xl md:leading-tight">
                 {contact.title}
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">{contact.text}</p>
-            </div>
-            <div className="min-w-0 md:text-right">
               <a
                 href={`mailto:${site.email}`}
-                className="group inline-flex max-w-full items-center gap-3 break-all text-xl font-semibold tracking-tight text-white sm:text-2xl"
+                className="group mt-8 inline-flex max-w-full items-center gap-3 break-all text-xl font-semibold tracking-tight text-white sm:text-2xl"
               >
                 <span className="decoration-zinc-700 underline-offset-8 group-hover:underline">{site.email}</span>
                 <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
               </a>
-              <div className="mt-5 flex gap-3 md:justify-end">
+              <div className="mt-5 flex gap-3">
                 {[
                   { label: "Email", href: `mailto:${site.email}`, Ico: Mail },
-                  ...(site.phone ? [{ label: "Teléfono", href: `tel:${site.phone.replace(/s/g, "")}`, Ico: Phone }] : []),
+                  ...(site.phone ? [{ label: "Teléfono", href: `tel:${site.phone.replace(/\s/g, "")}`, Ico: Phone }] : []),
                   ...site.socials.map((so) => ({ label: so.label, href: so.url, Ico: so.label === "GitHub" ? Github : Linkedin })),
                 ].map(({ label, href, Ico }) => (
                   <a
@@ -270,6 +326,35 @@ export default function Home() {
                     <Ico className="h-[18px] w-[18px]" />
                   </a>
                 ))}
+              </div>
+            </div>
+
+            <div className="grid content-start gap-4">
+              {site.phone && (
+                <div className="rounded-2xl border border-accent/40 bg-accent/[0.06] p-6">
+                  <h3 className="text-lg font-extrabold tracking-[-0.01em] text-white">{contact.client.title}</h3>
+                  <p className="mt-1.5 text-[0.92rem] leading-relaxed text-zinc-400">{contact.client.text}</p>
+                  <a
+                    href={`https://wa.me/${site.phone.replace(/\D/g, "")}?text=${encodeURIComponent(contact.client.whatsappMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-zinc-100 px-4 text-sm font-semibold text-black transition-colors hover:bg-white"
+                  >
+                    <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
+                    {contact.client.button}
+                  </a>
+                </div>
+              )}
+              <div className="rounded-2xl border border-zinc-800/90 bg-zinc-950/60 p-6">
+                <h3 className="text-lg font-extrabold tracking-[-0.01em] text-white">{contact.recruiter.title}</h3>
+                <p className="mt-1.5 text-[0.92rem] leading-relaxed text-zinc-400">{contact.recruiter.text}</p>
+                <Link
+                  href="/cv"
+                  className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
+                >
+                  <FileText className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                  {contact.recruiter.button}
+                </Link>
               </div>
             </div>
           </div>

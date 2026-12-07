@@ -58,6 +58,7 @@ export const site = {
 
 export const nav = [
   { label: "Inicio", href: "/" },
+  { label: "Servicios", href: "/#servicios" },
   { label: "Proyectos", href: "/projects" },
   { label: "CV", href: "/cv" },
 ];
@@ -67,9 +68,9 @@ export const hero = {
   promptUser: "henry@portafolio",
   initialCommand: "whoami",
   title: [
-    { text: "Construyo software:", muted: true },
-    { text: "APIs .NET, Angular e IA" },
-    { text: "para procesos reales." },
+    { text: "Software a la medida", muted: true },
+    { text: "con .NET, Angular e IA" },
+    { text: "que automatiza procesos." },
   ],
   intro: "Desarrollador full stack especializado en **backend .NET, microservicios y automatización con Inteligencia Artificial**. Casi 3 años construyendo software en producción para el sector salud.",
   badge: {
@@ -78,7 +79,7 @@ export const hero = {
   } as { label: string; links: { text: string; url?: string }[] } | null,
   ctas: [
     { label: "cd proyectos", href: "/projects", primary: true },
-    { label: "contact", href: `mailto:${site.email}`, primary: false },
+    { label: "contacto", href: "/#contacto", primary: false },
   ],
   // Cifras reales y verificables. Admite 3 o 4.
   stats: [
@@ -153,6 +154,57 @@ export const contact = {
   kicker: "Contacto",
   title: "Disponible para nuevos proyectos y oportunidades.",
   text: "Abierto a propuestas en desarrollo full stack con .NET y Angular, integración de Inteligencia Artificial y automatización de procesos. Disponibilidad inmediata, remoto o presencial en Barranquilla.",
+  // Dos caminos: clientes (WhatsApp) y reclutadores (CV).
+  client: {
+    title: "¿Tienes un proyecto?",
+    text: "Cuéntame qué proceso quieres mejorar y te propongo una solución.",
+    button: "Escribir por WhatsApp",
+    whatsappMessage: "Hola Henry, vi tu portafolio y me gustaría hablar sobre un proyecto.",
+  },
+  recruiter: {
+    title: "¿Eres reclutador?",
+    text: "Experiencia, habilidades y CV descargable en PDF.",
+    button: "Ver CV",
+  },
+};
+
+// ─── Servicios (para clientes) ──────────────────────────────────
+// Cada servicio se respalda con un proyecto real del portafolio.
+export const services = {
+  kicker: "Servicios",
+  title: "Soluciones a la medida de tu proceso.",
+  items: [
+    {
+      icon: "code" as IconName,
+      title: "Desarrollo de software a la medida",
+      text: "Aplicaciones web y APIs con .NET y Angular, construidas a partir de los requisitos del negocio y listas para producción.",
+      proof: { label: "HIMS de Unisalud", href: "/projects/hims-qorenova" },
+    },
+    {
+      icon: "bot" as IconName,
+      title: "Automatización de procesos con IA",
+      text: "Bots y flujos que eliminan tareas manuales: lectura de documentos, validaciones y reportes automáticos.",
+      proof: { label: "Bot de gastos de viaje", href: "/projects/bot-gastos-de-viaje" },
+    },
+    {
+      icon: "network" as IconName,
+      title: "Integración de sistemas",
+      text: "Conexión entre las herramientas de la empresa: Microsoft 365, Telegram, Discord, AWS y APIs de terceros.",
+      proof: { label: "Herramienta de despliegues", href: "/projects/despliegues-automaticos" },
+    },
+  ],
+};
+
+// ─── Cómo trabajo (para clientes) ───────────────────────────────
+export const workProcess = {
+  kicker: "Cómo trabajo",
+  title: "Un proceso claro, de principio a fin.",
+  steps: [
+    { title: "Análisis del proceso", text: "Levantamiento de requisitos con los usuarios y diagnóstico del proceso actual." },
+    { title: "Propuesta", text: "Alcance, solución técnica y plan de entregas definidos antes de iniciar." },
+    { title: "Desarrollo con entregas parciales", text: "Avances funcionales para validar con el cliente en cada etapa." },
+    { title: "Producción y soporte", text: "Puesta en producción, documentación y acompañamiento posterior." },
+  ],
 };
 
 // ─── Proyectos (casos de estudio) ───────────────────────────────
