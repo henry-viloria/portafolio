@@ -131,7 +131,7 @@ export const profile = {
     tone: "azul" as Tone,
     label: "Especialidad",
     title: "Backend .NET y microservicios",
-    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) sobre un sistema en producción en 4 sedes.",
+    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) sobre un sistema en producción en 4 sedes del país.",
   },
   lanes: [
     {
@@ -301,11 +301,11 @@ export const projects: Project[] = [
     role: "Desarrollador Full Stack",
     kind: "Producto en producción",
     summary:
-      "Módulos del **HIMS de Unisalud**, el ERP de salud de la **Universidad Nacional de Colombia**, en producción en sus **4 sedes**. Trabajo en facturación, autorizaciones clínicas y contratos con .NET, Angular y Oracle.",
+      "Módulos del **HIMS de Unisalud**, el ERP de salud de la **Universidad Nacional de Colombia**, en producción en sus **4 sedes del país**. Trabajo en facturación, autorizaciones clínicas y contratos con .NET, Angular y Oracle.",
     tags: ["C# .NET", "Angular", "Oracle", "Entity Framework", "Microservicios", "RabbitMQ", "MassTransit"],
     note: "Por confidencialidad del sector salud, en las capturas se ocultaron datos de pacientes, diagnósticos, profesionales y datos técnicos internos.",
     metrics: [
-      { value: "4", label: "sedes de la Universidad Nacional" },
+      { value: "4", label: "sedes del país de la Universidad Nacional" },
       { value: "15+", label: "microservicios .NET" },
       { value: "3", label: "módulos clave a cargo" },
     ],
@@ -495,13 +495,13 @@ export const projects: Project[] = [
 // ─── CV ─────────────────────────────────────────────────────────
 export const cv = {
   headline: "Desarrollador Full Stack · .NET, Angular e IA",
-  summary: "Desarrollador full stack (.NET y Angular) con casi 3 años de experiencia, principalmente en el **HIMS de Unisalud** (Universidad Nacional de Colombia), en producción en 4 sedes. Integro **Inteligencia Artificial** y automatizaciones con **n8n** en procesos de negocio: un bot de gastos en uso por más de 200 empleados y una herramienta que redujo los despliegues de 10–20 min a ~1 min.",
+  summary: "Desarrollador full stack (.NET y Angular) con casi 3 años de experiencia, principalmente en el **HIMS de Unisalud** (Universidad Nacional de Colombia), en producción en 4 sedes del país. Integro **Inteligencia Artificial** y automatizaciones con **n8n** en procesos de negocio: un bot de gastos en uso por más de 200 empleados y una herramienta que redujo los despliegues de 10–20 min a ~1 min.",
   // Cifras del perfil (4 tarjetas). Solo datos comprobables.
   metrics: [
     { value: "+200", label: "empleados usan en producción el bot de gastos" },
     { value: "~1 min", label: "por despliegue de un back (antes, 10–20 min)" },
     { value: "15+", label: "microservicios en el HIMS de Unisalud" },
-    { value: "4 sedes", label: "de la Universidad Nacional usan el HIMS" },
+    { value: "4 sedes", label: "del país usan el HIMS de la Universidad Nacional" },
   ],
   // Versión para RRHH: mismo CV, sin tecnicismos. Se activa con el botón "CV RRHH".
   hr: {
@@ -509,9 +509,9 @@ export const cv = {
       { value: "+200", label: "empleados usan el asistente de gastos" },
       { value: "~1 min", label: "para publicar un cambio (antes, 10–20 min)" },
       { value: "15+", label: "servicios integrados en el sistema de salud" },
-      { value: "4 sedes", label: "de la Universidad Nacional de Colombia usan el sistema" },
+      { value: "4 sedes", label: "del país usan el sistema de la Universidad Nacional" },
     ],
-    summary: "Desarrollador de software con casi 3 años de experiencia, principalmente en el sistema con el que **Unisalud**, la unidad de salud de la Universidad Nacional de Colombia, gestiona su facturación, autorizaciones y contratos en 4 sedes. Además, desarrollo automatizaciones con **Inteligencia Artificial** que ahorran tiempo a los equipos: un asistente de gastos de viaje que usan **más de 200 empleados** y una herramienta que redujo de 10–20 minutos a 1 minuto la publicación de cambios.",
+    summary: "Desarrollador de software con casi 3 años de experiencia, principalmente en el sistema con el que **Unisalud**, la unidad de salud de la Universidad Nacional de Colombia, gestiona su facturación, autorizaciones y contratos en 4 sedes del país. Además, desarrollo automatizaciones con **Inteligencia Artificial** que ahorran tiempo a los equipos: un asistente de gastos de viaje que usan **más de 200 empleados** y una herramienta que redujo de 10–20 minutos a 1 minuto la publicación de cambios.",
     skills: [
       { label: "Desarrollo de software", items: "Aplicaciones web completas, de la base de datos a la pantalla (C# .NET y Angular)" },
       { label: "Inteligencia Artificial", items: "Asistentes y automatizaciones con IA aplicados a procesos de negocio" },
@@ -535,7 +535,7 @@ export const cv = {
       company: "QORENOVA SAS",
       type: "Cali, Colombia",
       period: "Feb 2024 – May 2026 · Sep 2026 – actualidad",
-      context: "HIMS de Unisalud (Universidad Nacional de Colombia), en producción en 4 sedes. Pausa para trabajar en GIGA IT y reincorporación por prestación de servicios.",
+      context: "HIMS de Unisalud (Universidad Nacional de Colombia), en producción en 4 sedes del país. Pausa para trabajar en GIGA IT y reincorporación por prestación de servicios.",
       bullets: [
         "Desarrollo de APIs y microservicios del **HIMS de Unisalud** con C# .NET, Angular y Oracle en los módulos de facturación, autorizaciones clínicas y contratos.",
         "Desarrollo de funcionalidades **de punta a punta**, desde el levantamiento de requisitos hasta producción, con API REST y Entity Framework.",
@@ -545,7 +545,7 @@ export const cv = {
       ],
       tags: ["C#", ".NET", "API", "SQL", "Oracle", "Angular", "Entity Framework", "Microservicios", "RabbitMQ", "Git"],
       hrBullets: [
-        "Desarrollo de los módulos de **facturación, autorizaciones clínicas y contratos** del sistema de gestión de Unisalud (Universidad Nacional de Colombia), en uso en 4 sedes.",
+        "Desarrollo de los módulos de **facturación, autorizaciones clínicas y contratos** del sistema de gestión de Unisalud (Universidad Nacional de Colombia), en uso en 4 sedes del país.",
         "Gestión de cada módulo de principio a fin: requisitos con el cliente, construcción y puesta en funcionamiento.",
         "Atención de fallas críticas, cargues masivos de información y reportes en Excel y PDF.",
         "Automatización, por iniciativa propia, de la publicación de cambios del equipo: de **10–20 minutos a cerca de 1 minuto**, con historial y reversión.",
@@ -587,7 +587,7 @@ export const cv = {
     },
   ],
   highlights: [
-    { name: "HIMS de Unisalud", meta: "QORENOVA · Universidad Nacional · 2024 – hoy", text: "módulos de facturación, autorizaciones clínicas y contratos, en producción en 4 sedes, con .NET, Oracle y RabbitMQ." },
+    { name: "HIMS de Unisalud", meta: "QORENOVA · Universidad Nacional · 2024 – hoy", text: "módulos de facturación, autorizaciones clínicas y contratos, en producción en 4 sedes del país, con .NET, Oracle y RabbitMQ." },
     { name: "Bot de gastos de viaje", meta: "GIGA IT · 2026", text: "en producción para 200+ empleados; el reporte a contabilidad pasó de hasta 2 semanas a inmediato. Telegram, agente de IA con Groq y n8n." },
     { name: "Herramienta de despliegues", meta: "QORENOVA · Dic 2026", text: "iniciativa propia con Discord, n8n y AWS: de 10–20 min a ~1 min por despliegue." },
   ],
