@@ -124,29 +124,29 @@ export type Tone = keyof typeof tones;
 
 export const profile = {
   kicker: "Sobre mí",
-  title: "Entiendo el proceso antes de escribir código.",
+  title: "Analizo el problema, entiendo el proceso y construyo soluciones que funcionan.",
   bio: "Desarrollador full stack de Barranquilla, Colombia, con experiencia en sistemas de salud en producción y en automatización de procesos con Inteligencia Artificial. Trabajo de forma remota o presencial con empresas, negocios y emprendedores.",
   // Lo que me diferencia, con un ejemplo real en cada caso.
   strengths: [
     {
       icon: "clipboard" as IconName,
-      title: "Del requisito a producción",
-      text: "Levantamiento de requisitos con el cliente, desarrollo, documentación y puesta en producción.",
+      title: "Del requerimiento a producción",
+      text: "Comprendo las necesidades del cliente, analizo los procesos y participo en el desarrollo, documentación e implementación de soluciones.",
     },
     {
       icon: "idea" as IconName,
-      title: "Iniciativa propia",
-      text: "Identificación de procesos repetitivos y propuesta de soluciones sin esperar un requerimiento, como la herramienta de despliegues del equipo.",
+      title: "Iniciativa y mejora continua",
+      text: "Identifico tareas repetitivas y oportunidades de mejora, proponiendo herramientas y automatizaciones que optimizan el trabajo del equipo.",
     },
     {
       icon: "trend" as IconName,
-      title: "Aprendizaje rápido",
-      text: "Adopción de tecnologías nuevas hasta llevarlas a producción, como la IA y n8n en el bot de gastos de viaje.",
+      title: "Aprendizaje aplicado",
+      text: "Incorporo nuevas tecnologías a proyectos reales, como inteligencia artificial y n8n para automatizar procesos.",
     },
   ],
   stack: [
     { label: "Backend", items: ["C#", ".NET", "ASP.NET Core", "Entity Framework", "APIs REST", "Microservicios", "RabbitMQ / MassTransit"] },
-    { label: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS"] },
+    { label: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS"] },
     { label: "IA y automatización", items: ["OpenAI", "Claude", "Groq", "Agentes de IA", "n8n", "Webhooks"] },
     { label: "Bases de datos", items: ["SQL Server", "Oracle"] },
     { label: "Nube y DevOps", items: ["AWS", "IIS", "PowerShell", "Git"] },
@@ -564,7 +564,7 @@ export const cv = {
   skills: [
     { label: "Inteligencia Artificial", items: "OpenAI, Claude, Groq, agentes de IA, MCP, RAG, prompts desde código" },
     { label: "Backend", items: "C# .NET, EF Core, APIs REST, monolitos y microservicios, RabbitMQ / MassTransit" },
-    { label: "Frontend", items: "Angular, TypeScript, JavaScript, HTML, CSS" },
+    { label: "Frontend", items: "Angular, TypeScript, JavaScript, HTML, CSS, SCSS" },
     { label: "Automatización", items: "n8n, hiperautomatización, webhooks, bots de Telegram y Discord, Power Automate" },
     { label: "DevOps y nube", items: "AWS (Systems Manager, S3, CloudFront), IIS, PowerShell, despliegue automático" },
     { label: "Bases de datos", items: "SQL, SQL Server, Oracle" },
