@@ -148,7 +148,7 @@ export type Audience = "negocios" | "empresas" | "proyectos";
 export const services = {
   kicker: "Servicios",
   title: "Si lo necesitas, lo construyo.",
-  intro: "Soluciones a la medida para negocios, empresas y proyectos. Filtra según tu caso y cotiza por WhatsApp.",
+  intro: "Soluciones a la medida para negocios, empresas y proyectos. Filtra según tu caso y cotiza por WhatsApp o correo.",
   audiences: [
     { id: "negocios" as Audience, label: "Negocios" },
     { id: "empresas" as Audience, label: "Empresas" },
@@ -216,6 +216,7 @@ export const services = {
     title: "¿No ves lo que necesitas?",
     text: "Cuéntame tu idea: si se puede resolver con software, lo construyo.",
     button: "Escribir por WhatsApp",
+    emailButton: "Escribir por correo",
   },
   // Formas de trabajo, sin precios.
   modes: ["Proyecto completo", "Mejoras a un sistema existente", "Soporte y mantenimiento mensual"],

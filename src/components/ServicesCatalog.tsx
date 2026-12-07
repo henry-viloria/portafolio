@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { services, site, type Audience } from "@/content";
 import Icon from "@/components/Icon";
 
 const wa = (text: string) => `https://wa.me/${site.phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+const mail = (subject: string, body: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 const chip =
   "shrink-0 rounded-full border px-3 py-1.5 text-[0.8rem] sm:px-3.5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500";
@@ -73,17 +75,27 @@ export default function ServicesCatalog({ preview = false }: { preview?: boolean
               <h3 className="text-[1rem] font-extrabold leading-snug tracking-[-0.01em] text-white">{s.need}</h3>
               <p className="mt-1 flex-1 text-[0.86rem] leading-relaxed text-zinc-400">{s.solution}</p>
               <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.8rem]">
-                {site.phone && (
+                <span className="inline-flex items-center gap-3">
+                  <span className="font-semibold text-zinc-200">Cotizar:</span>
+                  {site.phone && (
+                    <a
+                      href={wa(`Hola Henry, vi tu portafolio. Me interesa: ${s.solution}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-accent"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" strokeWidth={2} />
+                      WhatsApp
+                    </a>
+                  )}
                   <a
-                    href={wa(`Hola Henry, vi tu portafolio. Me interesa: ${s.solution}`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold text-zinc-200 transition-colors hover:text-white"
+                    href={mail(`Cotización: ${s.need}`, `Hola Henry, vi tu portafolio. Me interesa: ${s.solution}`)}
+                    className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-accent"
                   >
-                    Cotizar
-                    <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
+                    <Mail className="h-3.5 w-3.5" strokeWidth={2} />
+                    Correo
                   </a>
-                )}
+                </span>
                 {s.proof && (
                   <Link href={s.proof.href} className="inline-flex items-center gap-1.5 text-zinc-500 transition-colors hover:text-zinc-200">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
@@ -110,17 +122,26 @@ export default function ServicesCatalog({ preview = false }: { preview?: boolean
             ))}
           </p>
         </div>
-        {site.phone && (
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {site.phone && (
+            <a
+              href={wa("Hola Henry, vi tu portafolio y tengo una idea que me gustaría construir.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-xl bg-zinc-100 px-4 text-sm font-semibold text-black transition-colors hover:bg-white"
+            >
+              <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
+              {services.cta.button}
+            </a>
+          )}
           <a
-            href={wa("Hola Henry, vi tu portafolio y tengo una idea que me gustaría construir.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-xl bg-zinc-100 px-4 text-sm font-semibold text-black transition-colors hover:bg-white md:self-auto"
+            href={mail("Proyecto a la medida", "Hola Henry, vi tu portafolio y tengo una idea que me gustaría construir.")}
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-zinc-700 px-4 text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-500 hover:text-white"
           >
-            <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} />
-            {services.cta.button}
+            <Mail className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            {services.cta.emailButton}
           </a>
-        )}
+        </div>
       </div>
       )}
     </>
