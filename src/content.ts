@@ -57,8 +57,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: "Inicio", href: "/" },
-  { label: "Servicios", href: "/#servicios" },
+  { label: "Servicios", href: "/servicios" },
   { label: "Proyectos", href: "/projects" },
   { label: "CV", href: "/cv" },
 ];
@@ -125,8 +124,7 @@ export type Tone = keyof typeof tones;
 export const profile = {
   kicker: "Sobre mí",
   title: "Analizo el problema, entiendo el proceso y construyo soluciones que funcionan.",
-  bio: "Desarrollador full stack de Barranquilla, Colombia, con experiencia en sistemas de salud en producción y en automatización de procesos con Inteligencia Artificial. Trabajo de forma remota o presencial con empresas, negocios y emprendedores.",
-  // Lo que me diferencia, con un ejemplo real en cada caso.
+  // Se muestra al inicio del CV (/cv).
   strengths: [
     {
       icon: "clipboard" as IconName,
@@ -143,13 +141,6 @@ export const profile = {
       title: "Aprendizaje aplicado",
       text: "Incorporo nuevas tecnologías a proyectos reales, como inteligencia artificial y n8n para automatizar procesos.",
     },
-  ],
-  stack: [
-    { label: "Backend", items: ["C#", ".NET", "ASP.NET Core", "Entity Framework", "APIs REST", "Microservicios", "RabbitMQ / MassTransit"] },
-    { label: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS", "SCSS"] },
-    { label: "IA y automatización", items: ["OpenAI", "Claude", "Groq", "Agentes de IA", "n8n", "Webhooks"] },
-    { label: "Bases de datos", items: ["SQL Server", "Oracle"] },
-    { label: "Nube y DevOps", items: ["AWS", "IIS", "PowerShell", "Git"] },
   ],
 };
 
@@ -179,6 +170,7 @@ export type Audience = "negocios" | "empresas" | "proyectos";
 export const services = {
   kicker: "Servicios",
   title: "Si lo necesitas, lo construyo.",
+  intro: "Soluciones a la medida para negocios, empresas y proyectos. Filtra según tu caso y cotiza por WhatsApp.",
   audiences: [
     { id: "negocios" as Audience, label: "Negocios" },
     { id: "empresas" as Audience, label: "Empresas" },
@@ -188,6 +180,7 @@ export const services = {
     {
       icon: "sheet" as IconName,
       need: "Dejar de llevar el negocio en Excel",
+      featured: true, // destacado en la portada
       solution: "Sistema de gestión de inventario, ventas, clientes y cartera.",
       audiences: ["negocios", "empresas"] as Audience[],
       proof: { label: "HIMS en 4 sedes del país", href: "/projects/hims-qorenova" },
@@ -195,6 +188,7 @@ export const services = {
     {
       icon: "chat" as IconName,
       need: "Atender clientes por WhatsApp todo el día",
+      featured: true,
       solution: "Bot con IA que responde, toma pedidos y agenda, en WhatsApp o Telegram.",
       audiences: ["negocios", "empresas"] as Audience[],
       proof: { label: "Bot de gastos en Telegram", href: "/projects/bot-gastos-de-viaje" },
@@ -214,6 +208,7 @@ export const services = {
     {
       icon: "sparkles" as IconName,
       need: "Ahorrar tiempo en tareas repetitivas",
+      featured: true,
       solution: "Automatización con IA: lectura de facturas, validación de datos y envío de correos.",
       audiences: ["empresas", "negocios"] as Audience[],
       proof: { label: "Reporte de 2 semanas a inmediato", href: "/projects/bot-gastos-de-viaje" },
@@ -221,6 +216,7 @@ export const services = {
     {
       icon: "rocket" as IconName,
       need: "Lanzar tu idea o producto",
+      featured: true,
       solution: "MVP: primera versión funcional de tu aplicación web, lista para usuarios reales.",
       audiences: ["proyectos"] as Audience[],
     },
@@ -237,7 +233,7 @@ export const services = {
       solution: "Mantenimiento, corrección de errores y nuevas funcionalidades.",
       audiences: ["negocios", "empresas", "proyectos"] as Audience[],
     },
-  ] as { icon: IconName; need: string; solution: string; audiences: Audience[]; proof?: { label: string; href: string } }[],
+  ] as { icon: IconName; need: string; solution: string; audiences: Audience[]; featured?: boolean; proof?: { label: string; href: string } }[],
   cta: {
     title: "¿No ves lo que necesitas?",
     text: "Cuéntame tu idea: si se puede resolver con software, lo construyo.",

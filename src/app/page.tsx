@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
-import { contact, hero, profile, projects, site } from "@/content";
-import Icon from "@/components/Icon";
+import { contact, hero, projects, site } from "@/content";
 import { ProjectCard } from "@/components/ProjectBits";
 import TerminalPrompt from "@/components/TerminalPrompt";
 import Counter from "@/components/Counter";
@@ -136,14 +135,14 @@ export default function Home() {
       <section id="servicios" className="scroll-mt-20 border-t border-zinc-800/90">
         <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
           <Reveal>
-            <ServicesCatalog />
+            <ServicesCatalog preview />
           </Reveal>
         </div>
       </section>
 
       {/* ─── Proyectos destacados ─────────────────────────── */}
       <div className="border-t border-zinc-800/90">
-        <section id="proyectos" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <section id="proyectos" className="mx-auto max-w-6xl px-6 py-16 md:py-20">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -169,69 +168,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* ─── Sobre mí ─────────────────────────────────────── */}
-      <div className="border-y border-zinc-800/90 bg-[#030303]">
-        <section id="sobre-mi" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 md:py-20">
-          <Reveal>
-            <div className="grid gap-10 md:grid-cols-2 md:gap-14">
-              <div>
-                <p className="kicker">{profile.kicker}</p>
-                <h2 className="mt-3.5 max-w-[34rem] text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-                  {profile.title}
-                </h2>
-                <p className="mt-5 max-w-[34rem] text-[1rem] leading-relaxed text-zinc-400">{profile.bio}</p>
-                <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
-                  <Link href="/cv" className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100">
-                    Ver CV
-                    <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
-                  </Link>
-                  <a
-                    href="/descargas/Henry-Viloria-CV.pdf"
-                    download="CV - Henry Viloria.pdf"
-                    className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100"
-                  >
-                    Descargar CV
-                    <span className="text-accent/80 transition-transform group-hover:translate-y-[2px]">↓</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="grid content-start gap-6">
-                {profile.strengths.map((s) => (
-                  <div key={s.title} className="flex gap-4">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10">
-                      <Icon name={s.icon} className="h-5 w-5 text-accent" />
-                    </span>
-                    <div>
-                      <h3 className="text-[1.02rem] font-extrabold tracking-[-0.01em] text-white">{s.title}</h3>
-                      <p className="mt-1 text-[0.9rem] leading-relaxed text-zinc-400">{s.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="mt-12" delay={80}>
-            <div className="grid grid-cols-2 gap-x-5 gap-y-6 border-t border-zinc-800/80 pt-8 sm:gap-x-8 lg:grid-cols-5">
-              {profile.stack.map((g) => (
-                <div key={g.label}>
-                  <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-zinc-500">{g.label}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {g.items.map((t) => (
-                      <span key={t} className="badge">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-      </div>
-
       {/* ─── Contacto ─────────────────────────────────────── */}
+      <div className="border-t border-zinc-800/90">
       <section id="contacto" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-16 md:pt-20">
         <Reveal>
           <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)] md:gap-14">
@@ -299,6 +237,7 @@ export default function Home() {
           </div>
         </Reveal>
       </section>
+      </div>
     </>
   );
 }

@@ -24,8 +24,7 @@ export default function Header() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              // En celular, "Inicio" se oculta: el nombre ya lleva al inicio y así cabe el menú.
-              className={`${item.href === "/" ? "hidden sm:inline-block" : ""} rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                 isActive(item.href) ? "bg-white text-black" : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
@@ -35,10 +34,10 @@ export default function Header() {
         </div>
 
         <Link
-          href="/cv"
+          href="/#contacto"
           className="hidden h-10 shrink-0 items-center rounded-full bg-white px-4 text-sm font-medium text-black transition-colors hover:bg-zinc-200 sm:inline-flex"
         >
-          Ver CV
+          Contacto
         </Link>
       </nav>
     </header>

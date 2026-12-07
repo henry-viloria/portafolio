@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { ArrowLeftRight, Check, Copy, Download } from "lucide-react";
-import { cv, site } from "@/content";
+import { cv, profile, site } from "@/content";
 import CompanyLogo from "@/components/CompanyLogo";
+import Icon from "@/components/Icon";
 import Rich from "@/components/Rich";
 
 type Mode = "tech" | "hr";
@@ -194,6 +195,25 @@ export default function CvDocument() {
       <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[0.95rem] text-zinc-500">
         <Dotted items={[site.location, ...site.availability].map((t) => <span key={t}>{t}</span>)} />
       </div>
+
+      {/* Sobre mí: forma de trabajar (solo en la web; el PDF mantiene el formato clásico) */}
+      <section aria-labelledby="sobre-mi" className="no-print mt-10 rounded-2xl border border-zinc-800/90 bg-zinc-950/60 p-6 md:p-8">
+        <p className="kicker">{profile.kicker}</p>
+        <h2 id="sobre-mi" className="mt-3 max-w-3xl text-xl font-extrabold leading-snug tracking-[-0.02em] text-white md:text-2xl">
+          {profile.title}
+        </h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
+          {profile.strengths.map((s) => (
+            <div key={s.title}>
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-accent/30 bg-accent/10">
+                <Icon name={s.icon} className="h-[18px] w-[18px] text-accent" />
+              </span>
+              <h3 className="mt-3 text-[0.98rem] font-extrabold tracking-[-0.01em] text-white">{s.title}</h3>
+              <p className="mt-1 text-[0.88rem] leading-relaxed text-zinc-400">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <hr className="mt-10 border-zinc-700" />
       {mode === "hr" && (

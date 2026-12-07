@@ -12,22 +12,34 @@ const chip =
   "shrink-0 rounded-full border px-3 py-1.5 text-[0.8rem] sm:px-3.5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500";
 
 /**
- * Catálogo de soluciones con filtro por público.
+ * Catálogo de soluciones.
+ * - preview (portada): solo los destacados, con enlace a /servicios.
+ * - completo (/servicios): todos, con filtro por público y llamado final.
  * Celular: tarjetas en carrusel horizontal (menos scroll). Escritorio: lista en dos columnas.
  */
-export default function ServicesCatalog() {
+export default function ServicesCatalog({ preview = false }: { preview?: boolean }) {
   const [filter, setFilter] = useState<Audience | "todo">("todo");
-  const items = services.items.filter((s) => filter === "todo" || s.audiences.includes(filter));
+  const items = preview
+    ? services.items.filter((s) => s.featured)
+    : services.items.filter((s) => filter === "todo" || s.audiences.includes(filter));
+  const Title = preview ? "h2" : "h1";
 
   return (
     <>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="kicker">{services.kicker}</p>
-          <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+          <Title className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
             {services.title}
-          </h2>
+          </Title>
+          {!preview && <p className="mt-4 max-w-xl text-[1rem] leading-relaxed text-zinc-400">{services.intro}</p>}
         </div>
+        {preview ? (
+          <Link href="/servicios" className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100">
+            Ver todos los servicios
+            <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
+          </Link>
+        ) : (
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar por tipo de cliente">
           {[{ id: "todo" as const, label: "Todo" }, ...services.audiences].map((a) => (
             <button
@@ -45,6 +57,7 @@ export default function ServicesCatalog() {
             </button>
           ))}
         </div>
+        )}
       </div>
 
       <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-x-10 md:gap-y-0 md:overflow-visible md:border-t md:border-zinc-800/80 md:px-0 md:pb-0">
@@ -83,6 +96,7 @@ export default function ServicesCatalog() {
         ))}
       </div>
 
+      {!preview && (
       <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-accent/30 bg-accent/[0.05] p-5 md:flex-row md:items-center md:justify-between md:px-6 md:py-5">
         <div>
           <p className="text-lg font-extrabold tracking-[-0.01em] text-white">{services.cta.title}</p>
@@ -108,6 +122,7 @@ export default function ServicesCatalog() {
           </a>
         )}
       </div>
+      )}
     </>
   );
 }
