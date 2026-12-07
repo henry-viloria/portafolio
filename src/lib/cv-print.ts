@@ -5,6 +5,8 @@ import { cv, site } from "@/content";
  * Se arma a partir de `cv` y `site` en content.ts; ver scripts/generar-cv.mjs.
  */
 export type PrintCv = {
+  /** "amplio": letra y espacios más generosos, para CV con menos contenido. */
+  layout?: "compacto" | "amplio";
   name: string;
   /** Líneas de contacto centradas bajo el nombre. */
   contact: { text: string; href?: string }[][];

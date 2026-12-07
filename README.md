@@ -66,7 +66,7 @@ con el formato de una columna. Después de cambiar el CV en `src/content.ts`, vu
 
 ```powershell
 npm run dev
-node scripts/generar-cv.mjs https://TU-PORTAFOLIO.vercel.app
+node scripts/generar-cv.mjs https://henry-viloria.vercel.app
 ```
 
 La URL agrega el enlace al portafolio en el encabezado del PDF. La plantilla está en

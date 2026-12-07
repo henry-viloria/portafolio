@@ -42,6 +42,19 @@ main { min-height: 0 !important; }
 .cvp li::before { content: "•"; position: absolute; left: 3pt; }
 `;
 
+const amplio = `
+@page { size: letter; margin: 46pt 56pt 30pt; }
+.cvp { font-size: 10.3pt; line-height: 1.4; }
+@media screen { .cvp { padding: 46pt 56pt; } }
+.cvp h1 { font-size: 25pt; }
+.cvp .first { margin-top: 3pt; }
+.cvp .summary { margin-top: 8pt; padding-top: 8pt; }
+.cvp h2 { margin-top: 15pt; }
+.cvp .sec { margin-top: 6pt; }
+.cvp .job { margin-top: 10pt; }
+.cvp .job:first-child { margin-top: 6pt; }
+`;
+
 function Contact({ items, first }: { items: PrintCv["contact"][number]; first?: boolean }) {
   return (
     <p className={first ? "contact first" : "contact"}>
@@ -79,7 +92,7 @@ export default async function CvPrintPage({
 
   return (
     <div className={`cvp ${lora.className}`}>
-      <style>{css}</style>
+      <style>{data.layout === "amplio" ? css + amplio : css}</style>
       <h1>{data.name}</h1>
       {data.contact.map((line, i) => (
         <Contact key={i} items={line} first={i === 0} />
