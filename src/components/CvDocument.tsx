@@ -65,7 +65,7 @@ function Dotted({ items }: { items: ReactNode[] }) {
     <>
       {items.map((it, i) => (
         <Fragment key={i}>
-          {i > 0 && <span className="text-zinc-700">·</span>}
+          {i > 0 && <span className="text-zinc-600">·</span>}
           {it}
         </Fragment>
       ))}
@@ -284,7 +284,7 @@ export default function CvDocument() {
         </div>
         <div>
           <h2 className="mb-5 border-b border-zinc-800 pb-3 text-xl font-semibold text-white">Idiomas</h2>
-          <p className="text-sm text-zinc-400">
+          <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-zinc-400">
             <Dotted
               items={cv.languages.map((l) => (
                 <span key={l.name}>
