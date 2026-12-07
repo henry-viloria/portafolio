@@ -169,36 +169,79 @@ export const contact = {
 };
 
 // ─── Servicios (para clientes) ──────────────────────────────────
-// Cada servicio: a quién le sirve, qué se construye y un resultado real de un proyecto.
+// Catálogo escrito desde la necesidad del cliente. Cada solución indica a qué público
+// sirve (filtro de la portada) y, si existe, el caso real del portafolio que la respalda.
+export type Audience = "negocios" | "empresas" | "proyectos";
+
 export const services = {
   kicker: "Servicios",
-  title: "Qué puedo construir para tu empresa.",
+  title: "Si lo necesitas, lo construyo.",
+  audiences: [
+    { id: "negocios" as Audience, label: "Negocios" },
+    { id: "empresas" as Audience, label: "Empresas" },
+    { id: "proyectos" as Audience, label: "Proyectos" },
+  ],
   items: [
     {
-      icon: "code" as IconName,
-      title: "Desarrollo de software a la medida",
-      problem: "Para operaciones que dependen de hojas de cálculo o de sistemas que no se ajustan al negocio.",
-      text: "Aplicaciones web y APIs con .NET y Angular, diseñadas a partir de los requisitos del negocio.",
-      result: { value: "4 sedes", label: "del país operan con el HIMS de Unisalud" },
-      href: "/projects/hims-qorenova",
+      icon: "sheet" as IconName,
+      need: "Dejar de llevar el negocio en Excel",
+      solution: "Sistema de gestión de inventario, ventas, clientes y cartera.",
+      audiences: ["negocios", "empresas"] as Audience[],
+      proof: { label: "HIMS en 4 sedes del país", href: "/projects/hims-qorenova" },
     },
     {
-      icon: "bot" as IconName,
-      title: "Automatización de procesos con IA",
-      problem: "Para tareas repetitivas: digitación de datos, revisión de documentos y armado de reportes.",
-      text: "Bots y agentes de IA que leen documentos, validan la información y generan los reportes.",
-      result: { value: "Inmediato", label: "reporte de gastos a contabilidad (antes, hasta 2 semanas)" },
-      href: "/projects/bot-gastos-de-viaje",
+      icon: "chat" as IconName,
+      need: "Atender clientes por WhatsApp todo el día",
+      solution: "Bot con IA que responde, toma pedidos y agenda, en WhatsApp o Telegram.",
+      audiences: ["negocios", "empresas"] as Audience[],
+      proof: { label: "Bot de gastos en Telegram", href: "/projects/bot-gastos-de-viaje" },
+    },
+    {
+      icon: "calendar" as IconName,
+      need: "Que tus clientes reserven sin llamarte",
+      solution: "Sistema de citas y reservas en línea, con recordatorios automáticos.",
+      audiences: ["negocios", "proyectos"] as Audience[],
+    },
+    {
+      icon: "trend" as IconName,
+      need: "Ver cómo va el negocio sin armar reportes",
+      solution: "Panel de indicadores con reportes generados automáticamente.",
+      audiences: ["negocios", "empresas"] as Audience[],
+    },
+    {
+      icon: "sparkles" as IconName,
+      need: "Ahorrar tiempo en tareas repetitivas",
+      solution: "Automatización con IA: lectura de facturas, validación de datos y envío de correos.",
+      audiences: ["empresas", "negocios"] as Audience[],
+      proof: { label: "Reporte de 2 semanas a inmediato", href: "/projects/bot-gastos-de-viaje" },
+    },
+    {
+      icon: "rocket" as IconName,
+      need: "Lanzar tu idea o producto",
+      solution: "MVP: primera versión funcional de tu aplicación web, lista para usuarios reales.",
+      audiences: ["proyectos"] as Audience[],
     },
     {
       icon: "network" as IconName,
-      title: "Integración de sistemas",
-      problem: "Para equipos que trasladan información a mano entre herramientas.",
-      text: "Conexión entre Microsoft 365, Telegram, Discord, AWS y APIs de terceros mediante flujos en n8n.",
-      result: { value: "1 comando", label: "en Discord para desplegar y revertir en AWS" },
-      href: "/projects/despliegues-automaticos",
+      need: "Que tus sistemas se hablen entre sí",
+      solution: "Integraciones y APIs entre herramientas como Microsoft 365, Telegram o AWS.",
+      audiences: ["empresas", "proyectos"] as Audience[],
+      proof: { label: "Despliegues en AWS con 1 comando", href: "/projects/despliegues-automaticos" },
     },
-  ],
+    {
+      icon: "shield" as IconName,
+      need: "Mejorar un sistema que ya tienes",
+      solution: "Mantenimiento, corrección de errores y nuevas funcionalidades.",
+      audiences: ["negocios", "empresas", "proyectos"] as Audience[],
+    },
+  ] as { icon: IconName; need: string; solution: string; audiences: Audience[]; proof?: { label: string; href: string } }[],
+  cta: {
+    title: "¿No ves lo que necesitas?",
+    text: "Cuéntame tu idea: si se puede resolver con software, lo construyo.",
+    button: "Escribir por WhatsApp",
+  },
+  // Formas de trabajo, sin precios.
+  modes: ["Proyecto completo", "Mejoras a un sistema existente", "Soporte y mantenimiento mensual"],
 };
 
 

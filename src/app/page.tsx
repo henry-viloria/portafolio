@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
-import { contact, hero, profile, projects, services, site } from "@/content";
+import { contact, hero, profile, projects, site } from "@/content";
 import Icon from "@/components/Icon";
 import { ProjectCard } from "@/components/ProjectBits";
 import TerminalPrompt from "@/components/TerminalPrompt";
 import Counter from "@/components/Counter";
 import Reveal from "@/components/Reveal";
 import Rich from "@/components/Rich";
+import ServicesCatalog from "@/components/ServicesCatalog";
 import { FileText, Github, Linkedin, Mail, MessageCircle, Phone } from "lucide-react";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
@@ -133,47 +134,10 @@ export default function Home() {
 
       {/* ─── Servicios ────────────────────────────────────── */}
       <section id="servicios" className="scroll-mt-20 border-t border-zinc-800/90">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
           <Reveal>
-            <p className="kicker">{services.kicker}</p>
-            <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-              {services.title}
-            </h2>
+            <ServicesCatalog />
           </Reveal>
-
-          {/* Filas: servicio (a quién le sirve y qué se construye) + resultado real del proyecto. */}
-          <div className="mt-12 border-b border-zinc-800/80">
-            {services.items.map((s, i) => (
-              <Reveal key={s.title} delay={i * 80}>
-                <Link
-                  href={s.href}
-                  className="group relative grid gap-6 border-t border-zinc-800/80 py-9 transition-colors md:grid-cols-[3.5rem_minmax(0,1fr)_16rem] md:gap-10 md:py-10"
-                >
-                  <span className="absolute inset-y-0 left-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-300 group-hover:scale-y-100" />
-                  <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
-                    <span className="font-mono text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <Icon name={s.icon} className="h-5 w-5 text-zinc-500 transition-colors group-hover:text-accent" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-[clamp(1.25rem,2vw,1.6rem)] font-extrabold leading-tight tracking-[-0.02em] text-white">
-                      {s.title}
-                    </h3>
-                    <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-zinc-300">{s.text}</p>
-                    <p className="mt-2 max-w-xl text-[0.88rem] leading-relaxed text-zinc-500">{s.problem}</p>
-                  </div>
-                  <div className="md:border-l md:border-zinc-800/80 md:pl-8">
-                    <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-zinc-500">Resultado real</p>
-                    <p className="mt-2 text-[1.9rem] font-extrabold leading-none tracking-[-0.03em] text-white">{s.result.value}</p>
-                    <p className="mt-2 text-[0.85rem] leading-snug text-zinc-400">{s.result.label}</p>
-                    <span className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-semibold text-zinc-300 transition-colors group-hover:text-white">
-                      Ver caso
-                      <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
