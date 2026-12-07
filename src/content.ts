@@ -131,7 +131,7 @@ export const profile = {
     tone: "azul" as Tone,
     label: "Especialidad",
     title: "Backend .NET y microservicios",
-    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) sobre un sistema en producción en 4 sedes del país.",
+    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) en un sistema hospitalario en producción.",
   },
   lanes: [
     {
@@ -169,43 +169,38 @@ export const contact = {
 };
 
 // ─── Servicios (para clientes) ──────────────────────────────────
-// Cada servicio se respalda con un proyecto real del portafolio.
+// Cada servicio: a quién le sirve, qué se construye y un resultado real de un proyecto.
 export const services = {
   kicker: "Servicios",
-  title: "Soluciones a la medida de tu proceso.",
+  title: "Qué puedo construir para tu empresa.",
   items: [
     {
       icon: "code" as IconName,
       title: "Desarrollo de software a la medida",
-      text: "Aplicaciones web y APIs con .NET y Angular, construidas a partir de los requisitos del negocio y listas para producción.",
-      proof: { label: "HIMS de Unisalud", href: "/projects/hims-qorenova" },
+      problem: "Para operaciones que dependen de hojas de cálculo o de sistemas que no se ajustan al negocio.",
+      text: "Aplicaciones web y APIs con .NET y Angular, diseñadas a partir de los requisitos del negocio.",
+      result: { value: "4 sedes", label: "del país operan con el HIMS de Unisalud" },
+      href: "/projects/hims-qorenova",
     },
     {
       icon: "bot" as IconName,
       title: "Automatización de procesos con IA",
-      text: "Bots y flujos que eliminan tareas manuales: lectura de documentos, validaciones y reportes automáticos.",
-      proof: { label: "Bot de gastos de viaje", href: "/projects/bot-gastos-de-viaje" },
+      problem: "Para tareas repetitivas: digitación de datos, revisión de documentos y armado de reportes.",
+      text: "Bots y agentes de IA que leen documentos, validan la información y generan los reportes.",
+      result: { value: "Inmediato", label: "reporte de gastos a contabilidad (antes, hasta 2 semanas)" },
+      href: "/projects/bot-gastos-de-viaje",
     },
     {
       icon: "network" as IconName,
       title: "Integración de sistemas",
-      text: "Conexión entre las herramientas de la empresa: Microsoft 365, Telegram, Discord, AWS y APIs de terceros.",
-      proof: { label: "Herramienta de despliegues", href: "/projects/despliegues-automaticos" },
+      problem: "Para equipos que trasladan información a mano entre herramientas.",
+      text: "Conexión entre Microsoft 365, Telegram, Discord, AWS y APIs de terceros mediante flujos en n8n.",
+      result: { value: "1 comando", label: "en Discord para desplegar y revertir en AWS" },
+      href: "/projects/despliegues-automaticos",
     },
   ],
 };
 
-// ─── Cómo trabajo (para clientes) ───────────────────────────────
-export const workProcess = {
-  kicker: "Cómo trabajo",
-  title: "Un proceso claro, de principio a fin.",
-  steps: [
-    { title: "Análisis del proceso", text: "Levantamiento de requisitos con los usuarios y diagnóstico del proceso actual." },
-    { title: "Propuesta", text: "Alcance, solución técnica y plan de entregas definidos antes de iniciar." },
-    { title: "Desarrollo con entregas parciales", text: "Avances funcionales para validar con el cliente en cada etapa." },
-    { title: "Producción y soporte", text: "Puesta en producción, documentación y acompañamiento posterior." },
-  ],
-};
 
 // ─── Proyectos (casos de estudio) ───────────────────────────────
 export type ProjectStatus = "live" | "in-use" | "wip" | "archived";

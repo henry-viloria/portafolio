@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
-import { contact, hero, profile, projects, services, site, workProcess } from "@/content";
+import { contact, hero, profile, projects, services, site } from "@/content";
 import Icon from "@/components/Icon";
 import { ProjectCard } from "@/components/ProjectBits";
 import TerminalPrompt from "@/components/TerminalPrompt";
@@ -141,25 +141,36 @@ export default function Home() {
             </h2>
           </Reveal>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {/* Filas: servicio (a quién le sirve y qué se construye) + resultado real del proyecto. */}
+          <div className="mt-12 border-b border-zinc-800/80">
             {services.items.map((s, i) => (
-              <Reveal key={s.title} delay={i * 80} className="h-full">
-                <div className="flex h-full flex-col rounded-2xl border border-zinc-800/90 bg-zinc-950/60 p-6 transition-colors hover:border-zinc-700">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-accent/30 bg-accent/10">
-                    <Icon name={s.icon} className="h-5 w-5 text-accent" />
-                  </span>
-                  <h3 className="mt-5 text-[1.08rem] font-extrabold leading-snug tracking-[-0.01em] text-white">{s.title}</h3>
-                  <p className="mt-2.5 flex-1 text-[0.92rem] leading-relaxed text-zinc-400">{s.text}</p>
-                  <Link
-                    href={s.proof.href}
-                    className="group mt-6 inline-flex items-center gap-2 border-t border-zinc-800/80 pt-4 text-[0.85rem] text-zinc-500 transition-colors hover:text-zinc-200"
-                  >
-                    <span>
-                      Caso real: <span className="font-semibold text-zinc-300 group-hover:text-white">{s.proof.label}</span>
+              <Reveal key={s.title} delay={i * 80}>
+                <Link
+                  href={s.href}
+                  className="group relative grid gap-6 border-t border-zinc-800/80 py-9 transition-colors md:grid-cols-[3.5rem_minmax(0,1fr)_16rem] md:gap-10 md:py-10"
+                >
+                  <span className="absolute inset-y-0 left-0 w-px origin-top scale-y-0 bg-accent transition-transform duration-300 group-hover:scale-y-100" />
+                  <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3">
+                    <span className="font-mono text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <Icon name={s.icon} className="h-5 w-5 text-zinc-500 transition-colors group-hover:text-accent" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-[clamp(1.25rem,2vw,1.6rem)] font-extrabold leading-tight tracking-[-0.02em] text-white">
+                      {s.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-zinc-300">{s.text}</p>
+                    <p className="mt-2 max-w-xl text-[0.88rem] leading-relaxed text-zinc-500">{s.problem}</p>
+                  </div>
+                  <div className="md:border-l md:border-zinc-800/80 md:pl-8">
+                    <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-zinc-500">Resultado real</p>
+                    <p className="mt-2 text-[1.9rem] font-extrabold leading-none tracking-[-0.03em] text-white">{s.result.value}</p>
+                    <p className="mt-2 text-[0.85rem] leading-snug text-zinc-400">{s.result.label}</p>
+                    <span className="mt-4 inline-flex items-center gap-2 text-[0.85rem] font-semibold text-zinc-300 transition-colors group-hover:text-white">
+                      Ver caso
+                      <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
                     </span>
-                    <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
-                  </Link>
-                </div>
+                  </div>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -269,33 +280,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Cómo trabajo ─────────────────────────────────── */}
-      <div className="border-y border-zinc-800/90 bg-[#030303]">
-        <section id="como-trabajo" className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-          <Reveal>
-            <p className="kicker">{workProcess.kicker}</p>
-            <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-              {workProcess.title}
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {workProcess.steps.map((st, i) => (
-              <Reveal key={st.title} delay={i * 80}>
-                <div className="border-t border-zinc-800 pt-5">
-                  <span className="font-mono text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 text-[1.02rem] font-extrabold tracking-[-0.01em] text-white">{st.title}</h3>
-                  <p className="mt-2 text-[0.9rem] leading-relaxed text-zinc-400">{st.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      </div>
-
       {/* ─── Contacto ─────────────────────────────────────── */}
-      <section id="contacto" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-16 md:pt-24">
+      <section id="contacto" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-6 md:pt-10">
         <Reveal>
-          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)] md:gap-14">
+          <div className="grid gap-10 border-t border-zinc-800/80 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)] md:gap-14 md:pt-16">
             <div>
               <p className="kicker">{contact.kicker}</p>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-white md:text-4xl md:leading-tight">
