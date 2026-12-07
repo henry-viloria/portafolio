@@ -24,7 +24,8 @@ export default function Header() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+              // En celular, "Inicio" se oculta: el nombre ya lleva al inicio y así cabe el menú.
+              className={`${item.href === "/" ? "hidden sm:inline-block" : ""} rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                 isActive(item.href) ? "bg-white text-black" : "text-zinc-400 hover:text-zinc-100"
               }`}
             >
