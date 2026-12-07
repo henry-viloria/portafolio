@@ -224,7 +224,7 @@ export const services = {
     {
       icon: "network" as IconName,
       need: "Que tus sistemas se hablen entre sí",
-      solution: "Integraciones y APIs entre herramientas como Microsoft 365, Telegram o AWS.",
+      solution: "Integración de sistemas mediante APIs, webhooks y automatizaciones, sin importar la plataforma.",
       audiences: ["empresas", "proyectos"] as Audience[],
       proof: { label: "Despliegues en AWS con 1 comando", href: "/projects/despliegues-automaticos" },
     },
