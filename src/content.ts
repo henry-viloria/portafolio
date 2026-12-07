@@ -123,31 +123,35 @@ export const tones = {
 export type Tone = keyof typeof tones;
 
 export const profile = {
-  kicker: "Perfil",
-  title: "APIs, datos y automatización con IA.",
-  intro: "Participo en todo el ciclo de desarrollo, desde el levantamiento de requisitos con el cliente hasta la puesta en producción, e identifico procesos repetitivos susceptibles de automatización.",
-  specialty: {
-    icon: "server" as IconName,
-    tone: "azul" as Tone,
-    label: "Especialidad",
-    title: "Backend .NET y microservicios",
-    text: "C# .NET, Entity Framework, APIs REST, RabbitMQ / MassTransit y SQL (SQL Server y Oracle) en un sistema hospitalario en producción.",
-  },
-  lanes: [
+  kicker: "Sobre mí",
+  title: "Entiendo el proceso antes de escribir código.",
+  bio: "Desarrollador full stack de Barranquilla, Colombia, con experiencia en sistemas de salud en producción y en automatización de procesos con Inteligencia Artificial. Trabajo de forma remota o presencial con empresas, negocios y emprendedores.",
+  // Lo que me diferencia, con un ejemplo real en cada caso.
+  strengths: [
     {
-      icon: "bot" as IconName,
-      tone: "lila" as Tone,
-      title: "Automatización con IA",
-      text: "Flujos en n8n con agentes de IA, webhooks y bots conversacionales.",
+      icon: "clipboard" as IconName,
+      title: "Del requisito a producción",
+      text: "Levantamiento de requisitos con el cliente, desarrollo, documentación y puesta en producción.",
     },
-    { icon: "code" as IconName, tone: "rosa" as Tone, title: "Frontend Angular", text: "Interfaces en Angular y TypeScript integradas con APIs REST." },
+    {
+      icon: "idea" as IconName,
+      title: "Iniciativa propia",
+      text: "Identificación de procesos repetitivos y propuesta de soluciones sin esperar un requerimiento, como la herramienta de despliegues del equipo.",
+    },
+    {
+      icon: "trend" as IconName,
+      title: "Aprendizaje rápido",
+      text: "Adopción de tecnologías nuevas hasta llevarlas a producción, como la IA y n8n en el bot de gastos de viaje.",
+    },
   ],
-  proofKicker: "Evidencia corta",
-  proof: [
-    { name: "QORENOVA", text: "HIMS de Unisalud · U. Nacional", tone: "verde" as Tone },
-    { name: "GIGA IT", text: "Bot de gastos con IA · 200+ empleados", tone: "lila" as Tone },
-    { name: "Iniciativa propia", text: "Despliegues de 10–20 min a ~1 min", tone: "morado" as Tone },
+  stack: [
+    { label: "Backend", items: ["C#", ".NET", "ASP.NET Core", "Entity Framework", "APIs REST", "Microservicios", "RabbitMQ / MassTransit"] },
+    { label: "Frontend", items: ["Angular", "TypeScript", "JavaScript", "HTML", "CSS"] },
+    { label: "IA y automatización", items: ["OpenAI", "Claude", "Groq", "Agentes de IA", "n8n", "Webhooks"] },
+    { label: "Bases de datos", items: ["SQL Server", "Oracle"] },
+    { label: "Nube y DevOps", items: ["AWS", "IIS", "PowerShell", "Git"] },
   ],
+  learning: { label: "Aprendiendo ahora", text: "MCP (Model Context Protocol) para conectar modelos de IA con sistemas propios." },
 };
 
 export const contact = {

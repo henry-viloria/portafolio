@@ -141,113 +141,107 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Perfil ───────────────────────────────────────── */}
-      <div className="border-t border-zinc-800/90 bg-[#030303]">
-        <section id="perfil" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+      {/* ─── Proyectos destacados ─────────────────────────── */}
+      <div className="border-t border-zinc-800/90">
+        <section id="proyectos" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <Reveal>
-            <div className="grid items-end gap-8 md:grid-cols-[minmax(0,0.82fr)_minmax(18rem,0.48fr)] md:gap-14">
+            <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="kicker">{profile.kicker}</p>
-                <h2 className="mt-3.5 max-w-[39rem] text-[clamp(1.85rem,3.2vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-                  {profile.title}
+                <p className="kicker">Proyectos</p>
+                <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+                  Casos reales, en producción y en uso.
                 </h2>
               </div>
-              <p className="max-w-[31rem] text-[clamp(1rem,1.25vw,1.14rem)] leading-relaxed text-zinc-400">
-                {profile.intro}
-              </p>
+              <Link href="/projects" className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100">
+                Ver todos
+                <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
+              </Link>
             </div>
           </Reveal>
+  
+          <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p, i) => (
+              <Reveal key={p.slug} delay={i * 80} className="h-full">
+                <ProjectCard project={p} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      </div>
 
-          <Reveal className="mt-12 md:mt-14" delay={80}>
-            <div className="grid items-start gap-8 md:grid-cols-[minmax(18rem,0.9fr)_minmax(0,1.1fr)] md:gap-12">
-              <div className="border-l-2 border-accent/80 pl-5">
-                <Icon name={profile.specialty.icon} className="mb-4 h-6 w-6 text-accent" />
-                <span className="font-mono text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-accent/80">
-                  {profile.specialty.label}
-                </span>
-                <strong className="mt-3 block text-[clamp(1.18rem,2vw,1.55rem)] font-extrabold leading-tight tracking-[-0.015em] text-white">
-                  {profile.specialty.title}
-                </strong>
-                <p className="mt-2 max-w-[27rem] text-[0.92rem] leading-relaxed text-zinc-400">
-                  {profile.specialty.text}
+      {/* ─── Sobre mí ─────────────────────────────────────── */}
+      <div className="border-y border-zinc-800/90 bg-[#030303]">
+        <section id="sobre-mi" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16 md:py-20">
+          <Reveal>
+            <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+              <div>
+                <p className="kicker">{profile.kicker}</p>
+                <h2 className="mt-3.5 max-w-[34rem] text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+                  {profile.title}
+                </h2>
+                <p className="mt-5 max-w-[34rem] text-[1rem] leading-relaxed text-zinc-400">{profile.bio}</p>
+                <p className="mt-5 inline-flex max-w-[34rem] flex-wrap items-baseline gap-x-2 gap-y-1 rounded-xl border border-zinc-800/90 bg-zinc-950/60 px-4 py-2.5 text-[0.86rem]">
+                  <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-accent">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                    {profile.learning.label}
+                  </span>
+                  <span className="text-zinc-300">{profile.learning.text}</span>
                 </p>
+                <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
+                  <Link href="/cv" className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100">
+                    Ver CV
+                    <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
+                  </Link>
+                  <a
+                    href="/descargas/Henry-Viloria-CV.pdf"
+                    download="CV - Henry Viloria.pdf"
+                    className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100"
+                  >
+                    Descargar CV
+                    <span className="text-accent/80 transition-transform group-hover:translate-y-[2px]">↓</span>
+                  </a>
+                </div>
               </div>
-              <div className="grid gap-8 sm:grid-cols-2">
-                {profile.lanes.map((lane) => (
-                  <div key={lane.title}>
-                    <Icon name={lane.icon} className="mb-3 h-5 w-5 text-zinc-500" />
-                    <h3 className="text-[1.02rem] font-extrabold tracking-[-0.01em] text-white">{lane.title}</h3>
-                    <p className="mt-2 max-w-[18rem] text-[0.9rem] leading-relaxed text-zinc-400">{lane.text}</p>
+
+              <div className="grid content-start gap-6">
+                {profile.strengths.map((s) => (
+                  <div key={s.title} className="flex gap-4">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10">
+                      <Icon name={s.icon} className="h-5 w-5 text-accent" />
+                    </span>
+                    <div>
+                      <h3 className="text-[1.02rem] font-extrabold tracking-[-0.01em] text-white">{s.title}</h3>
+                      <p className="mt-1 text-[0.9rem] leading-relaxed text-zinc-400">{s.text}</p>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
           </Reveal>
 
-          <Reveal className="mt-12 md:mt-14" delay={120}>
-            <div className="flex flex-wrap items-baseline gap-x-8 gap-y-4">
-              <p className="kicker">{profile.proofKicker}</p>
-              <div className="flex flex-wrap gap-x-7 gap-y-3">
-                {profile.proof.map((p) => (
-                  <p key={p.name} className="inline-flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-2">
-                    <strong className="text-[0.92rem] font-extrabold text-zinc-100">{p.name}</strong>
-                    <span className="text-[0.86rem] text-zinc-400">{p.text}</span>
-                  </p>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="mt-10" delay={160}>
-            <div className="flex flex-wrap gap-x-8 gap-y-5">
-              {[
-                { href: "/projects", label: "Ver proyectos" },
-                { href: "/cv", label: "Ver CV" },
-              ].map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100"
-                >
-                  {l.label}
-                  <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
-                </Link>
+          <Reveal className="mt-12" delay={80}>
+            <div className="grid grid-cols-2 gap-x-5 gap-y-6 border-t border-zinc-800/80 pt-8 sm:gap-x-8 lg:grid-cols-5">
+              {profile.stack.map((g) => (
+                <div key={g.label}>
+                  <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-zinc-500">{g.label}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {g.items.map((t) => (
+                      <span key={t} className="badge">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </Reveal>
         </section>
       </div>
 
-      {/* ─── Proyectos destacados ─────────────────────────── */}
-      <section id="proyectos" className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="kicker">Proyectos</p>
-              <h2 className="mt-3.5 max-w-2xl text-[clamp(1.85rem,3.2vw,2.8rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-                Casos reales, en producción y en uso.
-              </h2>
-            </div>
-            <Link href="/projects" className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100">
-              Ver todos
-              <span className="text-accent/80 transition-transform group-hover:translate-x-[3px]">→</span>
-            </Link>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 80} className="h-full">
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* ─── Contacto ─────────────────────────────────────── */}
-      <section id="contacto" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-6 md:pt-10">
+      <section id="contacto" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-12 pt-16 md:pt-20">
         <Reveal>
-          <div className="grid gap-10 border-t border-zinc-800/80 pt-12 md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)] md:gap-14 md:pt-16">
+          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)] md:gap-14">
             <div>
               <p className="kicker">{contact.kicker}</p>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-white md:text-4xl md:leading-tight">
