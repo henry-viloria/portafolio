@@ -151,7 +151,6 @@ export const profile = {
     { label: "Bases de datos", items: ["SQL Server", "Oracle"] },
     { label: "Nube y DevOps", items: ["AWS", "IIS", "PowerShell", "Git"] },
   ],
-  learning: { label: "Aprendiendo ahora", text: "MCP (Model Context Protocol) para conectar modelos de IA con sistemas propios." },
 };
 
 export const contact = {

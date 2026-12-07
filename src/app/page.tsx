@@ -180,13 +180,6 @@ export default function Home() {
                   {profile.title}
                 </h2>
                 <p className="mt-5 max-w-[34rem] text-[1rem] leading-relaxed text-zinc-400">{profile.bio}</p>
-                <p className="mt-5 inline-flex max-w-[34rem] flex-wrap items-baseline gap-x-2 gap-y-1 rounded-xl border border-zinc-800/90 bg-zinc-950/60 px-4 py-2.5 text-[0.86rem]">
-                  <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-accent">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    {profile.learning.label}
-                  </span>
-                  <span className="text-zinc-300">{profile.learning.text}</span>
-                </p>
                 <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
                   <Link href="/cv" className="group inline-flex items-center gap-2 text-[0.95rem] font-extrabold text-zinc-100">
                     Ver CV
